@@ -127,6 +127,7 @@
       if (focus) tabs[i].focus();
     };
     var userSelect = function (i, focus) {
+      wrap.dispatchEvent(new CustomEvent('nx:user'));
       select(i, focus);
       if (wrap.dataset.track) track(wrap.dataset.track, { tab: tabs[i].id });
     };
@@ -142,6 +143,7 @@
       });
     });
     select(0, false);
+    wrap.__nx = { count: tabs.length, select: function (i) { select(i, false); }, panels: panels };
   });
 
   /* ---------- Scroll reveals ----------
@@ -190,6 +192,7 @@
       if (r.bottom < 0 || r.top > vh) return;
       var p = (r.top + r.height / 2 - vh / 2) / vh; // -1..1 around the viewport centre
       el.style.setProperty('--drift', (p * -40).toFixed(1) + 'px');
+      if (host !== el) host.style.setProperty('--drift', (p * -40).toFixed(1) + 'px');
     });
   }
 
@@ -267,10 +270,14 @@
       }
     };
     picks.forEach(function (b, i) {
-      b.addEventListener('click', function () { show(i, true); });
+      b.addEventListener('click', function (e) {
+        if (e.isTrusted) ex.dispatchEvent(new CustomEvent('nx:user'));
+        show(i, true);
+      });
     });
     var start = picks.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
     show(start < 0 ? 0 : start, false);
+    ex.__nx = { count: picks.length, start: start < 0 ? 0 : start, select: function (i) { show(i, false); }, panels: panels };
   });
 
   /* ---------- Self-check list: count what sounds familiar ---------- */
@@ -430,6 +437,351 @@
       var subject = 'Enquiry: ' + interest + ' (' + company.value.trim() + ')';
       window.location.href = 'mailto:hello@neuraux.co.za?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       if (status) status.textContent = 'Your email app should now open with your enquiry ready to send. Nothing is sent until you press send. If it didn\'t open, email hello@neuraux.co.za directly.';
+    });
+  }
+  /* =========================================================
+     Living layer: theme switch, dot-matrix scenery, auto-playing
+     click-throughs and live mockups. Nothing here changes content;
+     every motion stops under prefers-reduced-motion, pauses when
+     off screen or in a background tab, and hands control back the
+     moment a visitor clicks.
+     ========================================================= */
+
+  /* ---------- Theme switch: dark (default) and light, remembered ---------- */
+  var themeMeta = doc.querySelector('meta[name="theme-color"]');
+  function theme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  var SUN = '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
+  var MOON = '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>';
+  function syncThemeUI() {
+    var t = theme();
+    doc.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+      b.setAttribute('title', t === 'light' ? 'Dark theme' : 'Light theme');
+    });
+    if (themeMeta) themeMeta.setAttribute('content', t === 'light' ? '#F2F2EF' : '#000000');
+  }
+  function setTheme(t) {
+    if (!reduced()) root.classList.add('theme-fade');
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('nx-theme', t); } catch (e) { /* private mode: not remembered */ }
+    syncThemeUI();
+    doc.dispatchEvent(new CustomEvent('nx:theme', { detail: { theme: t } }));
+    setTimeout(function () { root.classList.remove('theme-fade'); }, 450);
+  }
+  var hdrIn = doc.querySelector('.hdr__in');
+  if (hdrIn) {
+    var tb = doc.createElement('button');
+    tb.type = 'button';
+    tb.className = 'theme-btn';
+    tb.setAttribute('data-theme-toggle', '');
+    tb.innerHTML = SUN + MOON;
+    tb.addEventListener('click', function () { setTheme(theme() === 'light' ? 'dark' : 'light'); });
+    hdrIn.insertBefore(tb, hdrIn.querySelector('.hdr__cta') || hdrIn.querySelector('.hdr__toggle'));
+    syncThemeUI();
+  }
+
+  /* ---------- Shared helpers: in-view state and a pausable clock ---------- */
+  function watchView(el, threshold, cb) {
+    if (!('IntersectionObserver' in window)) { cb(true); return; }
+    new IntersectionObserver(function (en) { cb(en[0].isIntersecting); }, { threshold: threshold || 0 }).observe(el);
+  }
+  var liveOK = !reduced() && 'IntersectionObserver' in window;
+
+  /* ---------- Dot-matrix scenery: rim-light images redrawn as live pixels ---------- */
+  function Dots(host, opts) {
+    var cv = doc.createElement('canvas');
+    cv.className = 'dots';
+    cv.setAttribute('aria-hidden', 'true');
+    host.insertBefore(cv, host.firstChild);
+    var ctx = cv.getContext('2d');
+    var img = new Image();
+    var cells = null, W = 0, H = 0, cell = 6, dpr = 1, ink = '#fff', alpha = .9;
+    var visible = false, raf = 0, last = 0, src = '';
+
+    function fit(iw, ih) {
+      var m = opts.mode();
+      var dw, dh;
+      if (m.size === 'h88') { dh = H * .88; dw = dh * iw / ih; }
+      else if (m.size === 'w1400') { dw = Math.max(W, 1400); dh = dw * ih / iw; }
+      else { var sc = Math.max(W / iw, H / ih); dw = iw * sc; dh = ih * sc; }
+      return [(W - dw) * m.px, (H - dh) * m.py, dw, dh];
+    }
+    function readInk() {
+      ink = getComputedStyle(host).getPropertyValue('--white').trim() || '#fff';
+      alpha = (theme() === 'light' ? .62 : .92) * (opts.alpha || 1);
+    }
+    function layout() {
+      W = cv.offsetWidth; H = cv.offsetHeight;
+      if (!W || !H || !img.naturalWidth) return;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cell = W < 700 ? 5 : 6;
+      var cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+      var off = doc.createElement('canvas');
+      off.width = cols; off.height = rows;
+      var o = off.getContext('2d');
+      o.fillStyle = '#000'; o.fillRect(0, 0, cols, rows);
+      var f = fit(img.naturalWidth, img.naturalHeight);
+      o.drawImage(img, f[0] / cell, f[1] / cell, f[2] / cell, f[3] / cell);
+      var d = o.getImageData(0, 0, cols, rows).data;
+      var list = [];
+      for (var y = 0; y < rows; y++) {
+        for (var x = 0; x < cols; x++) {
+          var k = (y * cols + x) * 4;
+          var l = (d[k] * .2126 + d[k + 1] * .7152 + d[k + 2] * .0722) / 255;
+          l = Math.pow(l, 1.35) * 1.2;       // keep faint haze sparse, rims bright
+          if (l > .04) list.push(x * cell, y * cell, Math.min(1, l), Math.random() * 6.283);
+        }
+      }
+      cells = new Float32Array(list);
+      readInk();
+      draw(performance.now());
+    }
+    function draw(t) {
+      if (!cells) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = ink;
+      ctx.globalAlpha = alpha;
+      var s = t / 1000;
+      var band = ((s / 9) % 1) * 1.7 - .35;      // a light sweeps across every 9s
+      for (var i = 0; i < cells.length; i += 4) {
+        var x = cells[i], y = cells[i + 1], l = cells[i + 2], ph = cells[i + 3];
+        var wave = .76 + .24 * Math.sin((x * .9 + y * .55) * .011 - s * 1.5);
+        var dx = x / W - band;
+        var v = l * wave * (.9 + .1 * Math.sin(s * 2.1 + ph)) * (1 + .55 * Math.exp(-dx * dx * 55));
+        var z = cell * Math.min(.94, Math.sqrt(v) * 1.02);
+        if (z < .8) continue;
+        ctx.fillRect(x + (cell - z) / 2, y + (cell - z) / 2, z, z);
+      }
+    }
+    function loop(t) {
+      raf = 0;
+      if (!visible || doc.hidden) return;
+      if (t - last > 33) { last = t; draw(t); }   // about 30 frames a second is plenty
+      raf = requestAnimationFrame(loop);
+    }
+    function play() { if (!raf && visible && !doc.hidden) raf = requestAnimationFrame(loop); }
+    function load() {
+      var next = opts.src();
+      if (!next || next === src) { layout(); return; }
+      src = next;
+      img.onload = function () { layout(); cv.classList.add('is-on'); host.classList.add('has-dots'); play(); };
+      img.src = src;
+    }
+    watchView(host, 0, function (on) { visible = on; if (on) play(); });
+    doc.addEventListener('visibilitychange', play);
+    doc.addEventListener('nx:theme', function () { readInk(); draw(performance.now()); });
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(load, 200); });
+    load();
+  }
+  function cssUrl(v) { var m = /url\(["']?([^"')]+)["']?\)/.exec(v || ''); return m ? m[1] : ''; }
+  function pct(v, i) {
+    var parts = (v || '50% 50%').split(/\s+/);
+    var p = parts[i] || '50%';
+    if (p === 'left' || p === 'top') return 0;
+    if (p === 'right' || p === 'bottom') return 1;
+    if (p === 'center') return .5;
+    return parseFloat(p) / 100 || 0;
+  }
+  if (liveOK && window.HTMLCanvasElement) {
+    var heroImg = doc.querySelector('.hero-scene__img');
+    if (heroImg) {
+      var phone = window.matchMedia('(max-width: 640px)');
+      Dots(heroImg.parentNode, {
+        src: function () { return cssUrl(getComputedStyle(heroImg).backgroundImage); },
+        mode: function () { return phone.matches ? { size: 'cover', px: .55, py: .2 } : { size: 'h88', px: 1, py: .58 }; }
+      });
+    }
+    doc.querySelectorAll('.scene').forEach(function (sc) {
+      Dots(sc, {
+        alpha: .85,
+        src: function () { return cssUrl(getComputedStyle(sc, '::before').backgroundImage); },
+        mode: function () {
+          var cs = getComputedStyle(sc, '::before');
+          return { size: /1400/.test(cs.backgroundSize) ? 'w1400' : 'cover', px: pct(cs.backgroundPosition, 0), py: pct(cs.backgroundPosition, 1) };
+        }
+      });
+    });
+  }
+
+  /* ---------- Auto-playing click-throughs: tabs and explorers ----------
+     Plays only while the component is on screen, pauses while the pointer
+     or focus is inside it, and stops for good once the visitor chooses. */
+  function evenPanels(panels) {
+    var list = panels.filter(Boolean);
+    var fix = function () {
+      var max = 0;
+      list.forEach(function (p) { p.style.minHeight = ''; });
+      list.forEach(function (p) {
+        var was = p.hidden; p.hidden = false;
+        max = Math.max(max, p.offsetHeight);
+        p.hidden = was;
+      });
+      list.forEach(function (p) { p.style.minHeight = max + 'px'; });
+    };
+    fix();
+    var t = 0;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fix, 200); });
+    return function () { list.forEach(function (p) { p.style.minHeight = ''; }); };
+  }
+  function Autoplay(host, ctl, ms) {
+    if (!ctl || ctl.count < 2) return;
+    var i = ctl.start || 0, timer = 0, remaining = ms, started = 0;
+    var inView = false, hold = false, stopped = false, running = false;
+    var release = evenPanels(ctl.panels || []);
+    host.style.setProperty('--ap-ms', ms + 'ms');
+    host.classList.add('is-autoplay', 'is-paused');
+    var schedule = function (t) { clearTimeout(timer); started = Date.now(); remaining = t; timer = setTimeout(next, t); };
+    var next = function () { i = (i + 1) % ctl.count; ctl.select(i); schedule(ms); };
+    var sync = function () {
+      var go = inView && !hold && !stopped && !doc.hidden;
+      if (go && !running) { running = true; host.classList.remove('is-paused'); schedule(remaining); }
+      else if (!go && running) {
+        running = false; clearTimeout(timer);
+        remaining = Math.max(300, remaining - (Date.now() - started));
+        host.classList.add('is-paused');
+      }
+    };
+    watchView(host, .35, function (on) { inView = on; sync(); });
+    host.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hold = true; sync(); } });
+    host.addEventListener('pointerleave', function () { hold = false; sync(); });
+    host.addEventListener('focusin', function () { hold = true; sync(); });
+    host.addEventListener('focusout', function (e) { if (!host.contains(e.relatedTarget)) { hold = false; sync(); } });
+    doc.addEventListener('visibilitychange', sync);
+    host.addEventListener('nx:user', function () {
+      stopped = true; running = false; clearTimeout(timer);
+      host.classList.remove('is-autoplay', 'is-paused');
+      release();
+    });
+  }
+  if (liveOK) {
+    doc.querySelectorAll('[data-tabs]').forEach(function (w) { Autoplay(w, w.__nx, 6500); });
+    doc.querySelectorAll('[data-explorer]').forEach(function (x) { Autoplay(x, x.__nx, 5200); });
+  }
+
+  /* ---------- Cyclers: one item at a time comes into focus ---------- */
+  function Cycle(host, getItems, ms) {
+    var i = -1, timer = 0, on = false;
+    var tick = function () {
+      var items = getItems();
+      items.forEach(function (el) { el.classList.remove('is-hot'); });
+      if (!items.length) return;
+      i = (i + 1) % items.length;
+      items[i].classList.add('is-hot');
+    };
+    var sync = function () {
+      clearInterval(timer);
+      if (on && !doc.hidden) { tick(); timer = setInterval(tick, ms); }
+    };
+    watchView(host, .25, function (v) { on = v; sync(); });
+    doc.addEventListener('visibilitychange', sync);
+  }
+  function visibleIn(host, sel) {
+    return function () {
+      return Array.prototype.filter.call(host.querySelectorAll(sel), function (el) { return el.offsetParent !== null; });
+    };
+  }
+  if (liveOK) {
+    var ROWS = '.spec__row, .tx__row, .notes__row, .signals > div, .mini-rows li, .fixlist li, .path li, .audit__row';
+    doc.querySelectorAll('main .mk').forEach(function (mk) {
+      mk.classList.add('is-live');
+      var setH = function () { mk.style.setProperty('--scan-h', (mk.offsetHeight + 100) + 'px'); };
+      setH(); window.addEventListener('resize', setH);
+      if (!mk.closest('[data-tabs]')) Cycle(mk, visibleIn(mk, ROWS), 1900);
+    });
+    [['.indx__grid', '.indx__card', 2600], ['.list-rows', ':scope > li', 2200], ['.steps', '.step', 2000],
+     ['.pgrid', ':scope > li', 2200], ['.matrix', '.quad li', 1500], ['.versus', 'li', 1300],
+     ['.journey__list', '.journey__node', 1400], ['.fit4', ':scope > li', 2200]].forEach(function (c) {
+      doc.querySelectorAll('main ' + c[0]).forEach(function (g) { Cycle(g, visibleIn(g, c[1]), c[2]); });
+    });
+  }
+
+  /* ---------- Sample audit: bars fill, the total counts up, the fix list ticks off ---------- */
+  if (liveOK) {
+    doc.querySelectorAll('main .seg').forEach(function (seg) { seg.classList.add('is-empty'); });
+    doc.querySelectorAll('main .mk').forEach(function (mk) {
+      var segs = mk.querySelectorAll('.seg');
+      var total = mk.querySelector('.audit__total-n [aria-hidden="true"]');
+      var done = false;
+      if (!segs.length && !total) return;
+      watchView(mk, .3, function (on) {
+        if (!on || done) return;
+        done = true;
+        segs.forEach(function (s, k) { setTimeout(function () { s.classList.remove('is-empty'); }, 250 + k * 160); });
+        var node = total && total.firstChild;
+        if (node && node.nodeType === 3) {
+          var to = parseInt(node.nodeValue, 10) || 0, t0 = performance.now();
+          var step = function (t) {
+            var p = Math.min(1, (t - t0) / 1400);
+            node.nodeValue = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      });
+    });
+    doc.querySelectorAll('main .chk').forEach(function (list) {
+      var items = list.querySelectorAll('li');
+      if (!items.length) return;
+      list.classList.add('is-live');
+      var timers = [], on = false;
+      var run = function () {
+        timers.forEach(clearTimeout); timers = [];
+        items.forEach(function (li) { li.classList.remove('is-done'); });
+        if (!on || doc.hidden) return;
+        items.forEach(function (li, k) { timers.push(setTimeout(function () { li.classList.add('is-done'); }, 500 + k * 750)); });
+        timers.push(setTimeout(run, 500 + items.length * 750 + 4200));
+      };
+      watchView(list, .5, function (v) { on = v; if (v) run(); else { timers.forEach(clearTimeout); items.forEach(function (li) { li.classList.add('is-done'); }); } });
+      doc.addEventListener('visibilitychange', function () { if (!doc.hidden && on) run(); });
+    });
+  }
+
+  /* ---------- Home FIX card: the prototype plays through its screens ---------- */
+  if (liveOK) {
+    doc.querySelectorAll('.csx-card__media[data-screens]').forEach(function (media) {
+      var urls = media.getAttribute('data-screens').split(',').map(function (u) { return u.trim(); }).filter(Boolean);
+      if (!urls.length) return;
+      var MS = 3200;
+      media.style.setProperty('--ap-ms', MS + 'ms');
+      var shots = urls.map(function (u) {
+        var im = doc.createElement('img');
+        im.className = 'screen'; im.alt = ''; im.setAttribute('aria-hidden', 'true');
+        im.width = 390; im.height = 844; im.decoding = 'async'; im.loading = 'lazy';
+        im.src = u;
+        media.appendChild(im);
+        return im;
+      });
+      var bar = doc.createElement('div');
+      bar.className = 'screens-bar'; bar.setAttribute('aria-hidden', 'true');
+      for (var k = 0; k <= shots.length; k++) bar.appendChild(doc.createElement('i'));
+      media.appendChild(bar);
+      var ticks = bar.children, n = shots.length + 1, i = 0, timer = 0, on = false, hold = false;
+      var show = function (j) {
+        i = j;
+        media.classList.toggle('is-off', j > 0);
+        shots.forEach(function (im, k) { im.classList.toggle('is-on', k === j - 1); });
+        Array.prototype.forEach.call(ticks, function (t, k) {
+          t.classList.toggle('is-done', k < j);
+          t.classList.remove('is-on');
+        });
+        void bar.offsetWidth;     // restart the fill animation
+        ticks[j].classList.add('is-on');
+      };
+      var sync = function () {
+        clearInterval(timer);
+        var go = on && !hold && !doc.hidden;
+        media.classList.toggle('is-paused', !go);
+        if (go) timer = setInterval(function () { show((i + 1) % n); }, MS);
+      };
+      media.classList.add('is-playing');
+      show(0);
+      watchView(media, .4, function (v) { on = v; sync(); });
+      media.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hold = true; sync(); } });
+      media.addEventListener('pointerleave', function () { hold = false; sync(); });
+      doc.addEventListener('visibilitychange', sync);
     });
   }
 })();

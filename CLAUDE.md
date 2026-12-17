@@ -2,7 +2,7 @@
 
 Read this file in full before changing anything in this repo. It is the source of truth for who NeuraUX is, what it sells, how the site should look and sound, and what must never be invented.
 
-Last updated: 14 October 2026 (pre-launch pricing at 50% off; For Agencies back in the menus with partner pricing; Privacy Policy and Data protection pages; smaller unified page titles; spotlight cards on the card type scale).
+Last updated: 17 December 2026 (living layer from the owner's inspiration boards: dot-matrix scenery, light/dark theme switch, auto-playing click-throughs, warm glows on industry cards, framed canvas and pill nav). Earlier: 14 October 2026 (pre-launch pricing at 50% off; For Agencies back in the menus with partner pricing; Privacy Policy and Data protection pages; smaller unified page titles; spotlight cards on the card type scale).
 
 ---
 
@@ -156,6 +156,15 @@ Shared styles live in `css/site.css` (all tokens at the top) and behaviour in `j
 
 **Layout:** a wide canvas: max width 1440px (`--max`; dense content 1320px) with side padding `clamp(16px, 4vw, 64px)`, a 5px-based spacing rhythm, and sections about 96px apart. **Section alignment alternates:** every `<section>` in `<main>` carries `al-left`, `al-center` or `al-right`, and consecutive sections should vary. `al-center` centres the heading, lead and actions and stacks two-column intros; `al-right` right-aligns the heading block and flips two-column layouts (desktop only, from 900px; below that it falls back to left). Content inside cards, mockups, forms and lists stays left-aligned for readability. Every button is a pill: solid white for the primary action, a charcoal pill (`.btn--line`) for secondary actions, never a bordered ghost button. Radii: 4px chips, 6px tags, 10px inputs, 20px cards and mockups, 30px spotlight cards. The nav bar is 56px high, with links centred and the primary pill on the right.
 
+**Living layer (December 2026, at the owner's request, from the inspiration boards on the `claude/neuraux-homepage-design-6tt18r` branch):** the last block of `css/site.css` and of `js/site.js`. It changes no wording.
+
+- **Theme switch:** a sun/moon button injected by `js/site.js` into every header (before the call pill; beside Menu on mobile). Dark is the default; the choice is saved in `localStorage` as `nx-theme` and applied before paint by the inline script in each page's `<head>` (the build scripts copy it from `about.html`). The light theme is `html[data-theme="light"]`, which redefines the tokens (canvas #F2F2EF, ink #0B0B0C, accent #0057A8). Interface mockups (`.mk`) and spotlight cards stay as they are in both themes; scenery images are inverted into ink on paper.
+- **Dot-matrix scenery:** every rim-light image (the hero eclipse and each `.scene`) is redrawn on a canvas as square pixels sized by the image's brightness, with a slow wave, a light sweeping across and a faint twinkle. The original image stays underneath. Without JS or with reduced motion, only the original image shows.
+- **Framed canvas:** hairline rails at the content edges (900px and up), with small crosses on seams between dark sections. Header links sit in one pill group.
+- **Warmth:** the six industry cards each carry a soft corner glow in one of the spotlight hues (violet, magenta, orange, coral), one card brightening at a time. Spotlight gradients drift slowly with a soft orbiting light. These are the only colour outside the spotlight cards; don't add more.
+- **Auto-playing click-throughs:** tabs (`[data-tabs]`) and explorers (`[data-explorer]`) advance by themselves, with a progress line on the selected tab, only while on screen. They pause on hover or focus, and stop for good once the visitor clicks. Panels share one height so nothing below jumps. Mockups get a passing scan line and one row in focus at a time; the score bars fill and the total counts up; checklists tick themselves off; process steps, list rows, the journey and the matrix cycle a highlight. The Home FIX card plays through prototype screens listed in its `data-screens` attribute (decorative copies; the first image keeps the alt text).
+- Everything pauses off screen and in background tabs, and is off under `prefers-reduced-motion`.
+
 **Light sections:** silver (`.theme-silver`, with the brushed-silver image) and mist (`.theme-mist`, a plain light grey) sections alternate with the dark ones. These classes redefine the colour tokens, so components adapt by themselves; interface mockups (`.mk`) stay dark on light sections. Use at most one or two light sections per page, never two in a row.
 
 **Imagery:** rim-lit, monochrome space imagery, starting from the founder-supplied eclipse (`assets/img/hero-eclipse-*.webp`, homepage hero). Companion backgrounds in the same style live in `assets/img/bg-*.webp`: eclipse, crescent, horizon, orbit and silver. Apply them with `.scene .scene--{name}` on a full-width section. Use the horizon for closing calls to action, and keep a dark veil behind any text that sits on an image.
@@ -166,9 +175,9 @@ Shared styles live in `css/site.css` (all tokens at the top) and behaviour in `j
 - ALL-CAPS eyebrow labels above headings
 - Numbered markers (01, 02) on anything that isn't a real sequence (the process steps are the only numbered list)
 - "Word — fragment" labels and strings joined with middle dots
-- Glassmorphism, or gradients and glows outside the rim-light imagery and the spotlight cards
+- Glassmorphism, or gradients and glows outside the rim-light imagery, the spotlight cards and the industry-card corner glows
 - Monospace fonts, emoji, arrows appended to buttons
-- Gimmicky motion. The motion system is: the hero image's dawn and slow light "breathe", headings that rise out of a mask, content that rises in as it scrolls into view (applied by `js/site.js` to anything below the fold), scenery that drifts slower than the page, a light that follows the pointer on cards, and a sheen across primary buttons. All of it is disabled under `prefers-reduced-motion`
+- Gimmicky motion. The motion system is: the hero image's dawn and slow light "breathe", headings that rise out of a mask, content that rises in as it scrolls into view (applied by `js/site.js` to anything below the fold), scenery that drifts slower than the page, a light that follows the pointer on cards, a sheen across primary buttons, and the living layer described above (dot-matrix scenery, drifting spotlights, auto-playing click-throughs and live mockups). All of it is disabled under `prefers-reduced-motion`
 - Stock photos of robots, brains, circuits or handshakes
 - Fake chat UIs, invented dashboards or fake metrics
 
