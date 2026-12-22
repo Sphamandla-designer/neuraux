@@ -48,7 +48,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--solid btn--sm hdr__cta" href="contact.html">Book a free call</a>
+    <a class="btn btn--solid btn--sm hdr__cta" href="contact.html" data-book>Book a free call</a>
     <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
   </div>
   <div class="menu" id="menu" hidden data-menu>
@@ -63,7 +63,7 @@
       </ul>
     </nav>
     <div class="menu__foot">
-      <a class="btn btn--solid btn--lg" href="contact.html">Book a free 30-min call</a>
+      <a class="btn btn--solid btn--lg" href="contact.html" data-book>Book a free 30-min call</a>
       <a class="btn btn--line btn--lg" href="mailto:hello@neuraux.co.za">Email NeuraUX</a>
       <p class="meta">Johannesburg, Gauteng. Working with clients across South Africa.</p>
     </div>
@@ -77,7 +77,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Privacy Policy</li></ol></nav>
     <h1 class="h-hero" id="page-title">Privacy Policy</h1>
     <p class="lead">What we collect when you visit this website or contact us, why, and the rights you have under POPIA.</p>
-    <p class="meta" style="margin-top:16px">Last updated 14 October 2026</p>
+    <p class="meta" style="margin-top:16px">Last updated 22 December 2026</p>
   </section>
   </div>
 
@@ -85,7 +85,7 @@
     <h2 class="h2" id="summary-title">In short.</h2>
     <ul class="pp-summary">
       <li class="card"><h3 class="card__name">No tracking</h3><p class="card__tag">No cookies, analytics, tracking pixels or advertising on this website.</p></li>
-      <li class="card"><h3 class="card__name">Only what you send</h3><p class="card__tag">Our forms open your own email app. We receive only what you choose to send.</p></li>
+      <li class="card"><h3 class="card__name">Only what you send</h3><p class="card__tag">We receive only what you choose to send us through our forms or by email.</p></li>
       <li class="card"><h3 class="card__name">Used to reply</h3><p class="card__tag">We use your details to respond to your enquiry. We never sell them or add you to a mailing list.</p></li>
     </ul>
   </section>
@@ -112,7 +112,7 @@
 
         <h2 id="collect">What we collect</h2>
         <h3>When you contact us</h3>
-        <p>The contact, Audit and Blueprint forms don't send anything themselves. They open your own email app with your answers filled in, and nothing reaches us until you press send. We then receive what you included, which can be your name, work email, company, role, the service you're interested in and any notes you add. We also receive anything you email us directly at <a class="link" href="mailto:hello@neuraux.co.za">hello@neuraux.co.za</a>.</p>
+        <p>The contact form sends your note to us through Web3Forms, a form delivery service, which emails it to us. The Audit and Blueprint forms don't send anything themselves: they open your own email app with your answers filled in, and nothing reaches us until you press send. We then receive what you included, which can be your name, work email, company, role, the service you're interested in and any notes you add. We also receive anything you email us directly at <a class="link" href="mailto:hello@neuraux.co.za">hello@neuraux.co.za</a>.</p>
         <h3>When you browse this website</h3>
         <p>This website doesn't use cookies, analytics, tracking pixels or advertising. We don't collect information about your visit ourselves.</p>
         <p>To show you the site, your browser connects to the services listed under <a class="link" href="#share">Who else processes it</a>. Like any website host or font service, they receive technical information such as your IP address and browser type.</p>
@@ -131,6 +131,8 @@
         <ul>
           <li><strong>GitHub Pages</strong> hosts this website.</li>
           <li><strong>Google Fonts</strong> and <strong>Fontshare</strong> serve the typefaces the site uses.</li>
+          <li><strong>Web3Forms</strong> delivers notes sent through our contact form to our email.</li>
+          <li><strong>Our scheduling provider</strong> runs the booking page we link to when you book a call, under its own privacy policy.</li>
           <li><strong>Our email provider</strong> stores the emails you send us.</li>
         </ul>
         <p>Some of these providers process information outside South Africa. For client work, we use business-tier AI tools only, never used to train models on client data, as described on our <a class="link" href="data-protection.html">Data protection</a> page.</p>
@@ -200,7 +202,7 @@
         <h2 id="ftr-contact">Contact</h2>
         <ul aria-labelledby="ftr-contact">
           <li><a href="mailto:hello@neuraux.co.za">hello@neuraux.co.za</a></li>
-          <li><a href="contact.html">Book a free 30-min call</a></li>
+          <li><a href="contact.html" data-book>Book a free 30-min call</a></li>
           <li><span class="ftr__plain">Johannesburg, Gauteng</span></li>
         </ul>
       </div>

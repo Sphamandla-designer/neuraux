@@ -2,7 +2,7 @@
 
 Read this file in full before changing anything in this repo. It is the source of truth for who NeuraUX is, what it sells, how the site should look and sound, and what must never be invented.
 
-Last updated: 17 December 2026 (living layer from the owner's inspiration boards: dot-matrix scenery, light/dark theme switch, auto-playing click-throughs, warm glows on industry cards, framed canvas and pill nav). Earlier: 14 October 2026 (pre-launch pricing at 50% off; For Agencies back in the menus with partner pricing; Privacy Policy and Data protection pages; smaller unified page titles; spotlight cards on the card type scale).
+Last updated: 22 December 2026 (launch prep: booking link and Web3Forms contact form, founding client rate for the first 3 clients, no VAT wording, four industries, founder photo). Earlier: 17 December 2026 (living layer from the owner's inspiration boards: dot-matrix scenery, light/dark theme switch, auto-playing click-throughs, warm glows on industry cards, framed canvas and pill nav). Earlier: 14 October 2026 (pre-launch pricing at 50% off; For Agencies back in the menus with partner pricing; Privacy Policy and Data protection pages; smaller unified page titles; spotlight cards on the card type scale).
 
 ---
 
@@ -10,7 +10,7 @@ Last updated: 17 December 2026 (living layer from the owner's inspiration boards
 
 NeuraUX is an AI UX and conversation design consultancy based in Gauteng, South Africa. It audits and designs AI assistants (chatbots, virtual assistants, AI features) for banks, insurers, fintechs and other regulated businesses, so they answer clearly and fail gracefully, designed with POPIA and FSCA conduct expectations in mind. It does not build AI. It designs how AI behaves, and works alongside the client's developers or a build agency. It also works white-label for AI automation agencies that build bots but have no conversation designer.
 
-- **Founder:** Sphamandla Xaba, Founder & AI UX Lead (public name subject to final identity/name verification). NeuraUX is currently a founder-led consultancy. No approved photo yet: the site shows an "SX" initials monogram (`.monogram`). No biography is published until the founder supplies one; don't write one.
+- **Founder:** Sphamandla Xaba, Founder & AI UX Lead (public name subject to final identity/name verification). NeuraUX is currently a founder-led consultancy. The founder photo (`assets/img/founder-sphamandla-xaba.webp`, 320px square, from the founder's own upload) replaces the old "SX" monogram in the same 64px circle (`img.monogram--photo`) on the homepage trust band, About and How We Work. No biography is published until the founder supplies one; don't write one.
 - **Email:** hello@neuraux.co.za
 - **Domain:** www.neuraux.co.za is the intended domain. Until a `CNAME` file exists, canonical, Open Graph and sitemap URLs use https://sphamandla-designer.github.io/neuraux/ (switch them back when the domain goes live)
 - **Location line:** Johannesburg, Gauteng, South Africa. Works with clients across South Africa, remotely.
@@ -24,18 +24,16 @@ NeuraUX is an AI UX and conversation design consultancy based in Gauteng, South 
 
 **Core belief:** trust is won or lost in the moments AI goes wrong: when it doesn't understand, doesn't know, or shouldn't answer. NeuraUX designs for those moments.
 
-**Industries we work with** (use these six names, in this order, wherever the site lists industries; law firms are no longer listed):
+**Industries we design for** (use these four names, in this order, wherever the site lists industries; real estate, education and law firms are no longer listed). Intro line: "We design AI conversations for sectors where a wrong answer costs money, trust or compliance."
 
 1. **Banking & Financial Services:** account and card queries, loan and credit applications, fraud and disputes. Worries: advice boundaries (FAIS), credit conversations (NCA), identity checks before account details.
 2. **Insurance:** claims notification and status, policy and cover questions, evidence collection. Worries: promising cover the policy doesn't give, evidence that's right first time, handoff to a claims consultant. The Home FIX case study sits here.
 3. **Fintech & Payments:** onboarding and verification, failed and pending payments, refunds and disputes. Worries: FICA and KYC steps, POPIA and consent, trust at moments involving money.
 4. **AI & Automation Agencies:** the partner audience below.
-5. **Real Estate:** listing and viewing enquiries, rental applications, tenant and maintenance requests. Worries: FICA document requests, applicant data under POPIA, handoff to an agent.
-6. **Education:** admissions and enrolment, fees and payment plans, student and parent support. Worries: learner information under POPIA, plain answers, handoff to admissions or support staff.
 
 Audience groups behind those industries:
 
-1. **Regulated businesses** (banking, insurance, fintech, real estate, education): biggest worries are advice boundaries, POPIA and consent, and trust at moments involving money or personal information.
+1. **Regulated businesses** (banking, insurance, fintech): biggest worries are advice boundaries, POPIA and consent, and trust at moments involving money or personal information.
 2. **AI automation agencies and software studios (partners):** they build AI products for clients but lack conversation design skills. NeuraUX works for them under their brand.
 
 **Buyers to write for:** heads of digital, innovation or client experience; operations and claims leads at insurers; product owners at banks and fintechs; agency founders. They are cautious, time-poor, and allergic to AI hype.
@@ -61,9 +59,9 @@ Use this to shape copy and decisions. **Do not name competitors on the website, 
 
 ## 4. Services: what's on sale now
 
-Only these three services appear on the site. All prices are in ZAR, excluding VAT.
+Only these three services appear on the site. All prices are in ZAR. The site doesn't mention VAT anywhere (removed at the owner's request, December 2026); don't add it back.
 
-**Pre-launch pricing (live on the site):** the Audit and every Blueprint tier are 50% off: Audit R9,250 (standard R18,500); Blueprint Core R22,500, Extended R27,500, Full R32,500 (standard R45,000, R55,000, R65,000). Show the "Pre-launch pricing: 50% off" label and the standard price struck through wherever a price appears, and keep structured data on the discounted price. No end date or client limit has been set; don't invent one. Agency rates are not discounted.
+**Founding client rate (live on the site):** the Audit and every Blueprint tier are 50% off for the first 3 clients, in exchange for a case study or testimonial: Audit R9,250 (standard R18,500); Blueprint Core R22,500, Extended R27,500, Full R32,500 (standard R45,000, R55,000, R65,000). Show the label "Founding client rate: 50% off for our first 3 clients, in exchange for a case study or testimonial." and the standard price struck through wherever a price appears, with "Founding places remaining: 3 of 3." under the pricing (homepage, Services, Audit, Blueprint). The number of places is set once, in `SETTINGS.FOUNDING_PLACES_LEFT` at the top of `js/site.js` (the HTML holds 3 as the no-JS fallback; change both when a place is taken). Keep structured data on the discounted price. No end date has been set; don't invent one. Agency rates are not discounted.
 
 ### AI Experience Audit (entry service)
 
@@ -83,7 +81,7 @@ Only these three services appear on the site. All prices are in ZAR, excluding V
 ### White-label partnership for agencies
 
 - **Day rate:** R7,500 (2-day minimum). Fixed project quotes based on the day rate. Retained capacity: 4 days per month for R28,000.
-- **Published on the site:** R7,500 per day (two-day minimum) and R15,000 for the two-day review, excluding VAT, on the agencies page and the Services partnership card. Retained capacity (R28,000) is not published; it's shared on the partner call.
+- **Published on the site:** R7,500 per day (two-day minimum) and R15,000 for the two-day review on the agencies page and the Services partnership card. Retained capacity (R28,000) is not published; it's shared on the partner call.
 - **Terms:** NeuraUX works under the agency's brand, never contacts the agency's clients directly, and doesn't poach clients or staff. Work may be described anonymously in NeuraUX's portfolio unless the agency objects.
 
 ### The six Audit dimensions (used on the homepage)
@@ -101,13 +99,13 @@ Workflow UX (R65k–120k) and monthly Advisory (R14,500) exist internally but ar
 | Home | `index.html` | Built |
 | Services | `services.html` | Built |
 | For Agencies | `agencies.html` | Built. Who it's for, what we do, partner pricing (two-day review R15,000, day rate R7,500, fixed quotes, monthly capacity priced on the call), an illustrative pre-handover review mockup, the spec mockup, steps, commitments and FAQ. In the header nav after Services |
-| How We Work | `how-we-work.html` | Built (founder name, title and monogram; no photo or biography yet) |
-| Contact | `contact.html` | Built (form composes an email via `mailto:`) |
-| Privacy Policy | `privacy.html` | Built: full POPIA-structured policy using only verified facts (mailto forms, no cookies or analytics, GitHub Pages, Google Fonts and Fontshare, POPIA rights, Information Regulator). Still `noindex` until the founder, ideally with legal input, reviews the retention and Information Officer wording |
+| How We Work | `how-we-work.html` | Built (founder name, title and photo; no biography yet) |
+| Contact | `contact.html` | Built. The form posts to Web3Forms by `fetch` (access key in the hidden `access_key` input, still the placeholder `WEB3FORMS_KEY` until the owner supplies it), with a honeypot, inline success and error states and a mailto fallback. Until the key is set the form says it isn't connected and points to email |
+| Privacy Policy | `privacy.html` | Built: full POPIA-structured policy using only verified facts (Web3Forms for the contact form, mailto for the Audit and Blueprint forms, a scheduling provider for bookings, no cookies or analytics, GitHub Pages, Google Fonts and Fontshare, POPIA rights, Information Regulator). Still `noindex` until the founder, ideally with legal input, reviews the retention and Information Officer wording |
 | Data protection | `data-protection.html` | Built: the engagement data commitments (business-tier AI tools, anonymised transcripts, 90-day deletion, test access only, NDAs and AI-free work on request), the kickoff-to-deletion steps and how AI fits in. Linked from the footer's Legal & Policy column and How We Work |
 | AI Experience Audit | `ai-experience-audit.html` | Built. Diagnostic service page with qualification form |
 | Conversation Design Blueprint | `ai-experience-blueprint.html` | Built. Architectural service page with qualification form (URL kept as requested; the service name stays "Conversation Design Blueprint") |
-| About | `about.html` | Built. Why NeuraUX exists, scope, differentiators, who we work with, founder (name, title and monogram; bio, photo and LinkedIn still to come), location |
+| About | `about.html` | Built. Why NeuraUX exists, scope, differentiators, who we work with, founder (name, title and photo; bio and LinkedIn still to come), location |
 | Case Studies | `case-studies/index.html` | Built. Lists case studies as cards; for now Home FIX. The same card appears on the homepage. Built from `case-studies/src/index.main.html` by `case-studies/tools/build_index.py` (header and footer copied from `about.html`). In the main nav after How We Work, and in the footer's Company column |
 | Home FIX case study | `case-studies/home-fix/index.html` | Built. Built from `src/main.html` by `tools/build.py` (header and footer copied from `about.html`); screenshots from `tools/screenshots.mjs`. The prototype and its docs live in `projects/home-fix/`. Breadcrumb: Home, Case studies, Home FIX. Every content section is left-aligned with one spacing scale (an exception to the alternating alignment, at the founder's request) |
 
@@ -119,7 +117,7 @@ Shared styles live in `css/site.css` (all tokens at the top) and behaviour in `j
 
 **404 page:** `404.html`, built by `tools/build_404.py`. GitHub Pages serves it for any missing path; `<base href="/neuraux/">` keeps links working from any depth and resets to `/` off github.io. When the custom domain goes live, change the base to `/` in the script and rebuild.
 
-**Homepage order:** hero (H1: "Trust is won or lost when AI goes wrong."); the problem (opens with "AI assistants can work. The experience can still fail.", then three failure modes as a segmented-control tab switcher, the same pattern as the Audit page's demo); case studies (`#case-studies`, light mist section, the Home FIX card as a magenta spotlight with links to its sections, linking to `case-studies/`); what an Audit finds (`#sample-audit`, one scorecard plus finding R-03); services and pricing cards (`#services`, silver; each card has a booking button and a learn-more button); industries we work with (`#industries`, six cards, one per industry); why NeuraUX (`#about`, light mist section, the four differentiators, linking to `about.html`); trust band (dark: founder, how we use AI, data handling); agency strip; final call to action. Light and dark sections alternate; never two light sections in a row. Full tiers, deliverables, payment terms and sample finding C-02 live on `services.html`. The experience journey, method, AI pipeline and working-notes mockup live on `how-we-work.html`.
+**Homepage order:** hero (H1: "Trust is won or lost when AI goes wrong."); the problem (opens with "AI assistants can work. The experience can still fail.", then three failure modes as a segmented-control tab switcher, the same pattern as the Audit page's demo); case studies (`#case-studies`, light mist section, the Home FIX card as a magenta spotlight with links to its sections, linking to `case-studies/`); what an Audit finds (`#sample-audit`, one scorecard plus finding R-03); services and pricing cards (`#services`, silver; each card has a booking button and a learn-more button); industries we design for (`#industries`, four cards, two by two on desktop); why NeuraUX (`#about`, light mist section, the four differentiators, linking to `about.html`); trust band (dark: founder, how we use AI, data handling); agency strip; final call to action. Light and dark sections alternate; never two light sections in a row. Full tiers, deliverables, payment terms and sample finding C-02 live on `services.html`. The experience journey, method, AI pipeline and working-notes mockup live on `how-we-work.html`.
 
 **Call-to-action labels:** use only "Book a free 30-min call", "Book an Audit", "Discuss a Blueprint", and "Book a partner call" (agencies page only). The header button reads "Book a free call".
 
@@ -190,7 +188,7 @@ Shared styles live in `css/site.css` (all tokens at the top) and behaviour in `j
 - Say what things do. Buttons say exactly what happens ("Book an Audit", "Email us to book an Audit").
 - Use "AI assistant" or "AI experience", not "bot", in client-facing copy (agencies can see "bot").
 - South African English spelling (organisation, prioritise) and rand formatting (R18,500).
-- Always say "excluding VAT" near prices.
+- Don't mention VAT near prices or anywhere else.
 
 **Never invent:** client names, logos, testimonials, case studies, statistics, team members, years in business, awards or certifications. If something is missing, leave an HTML `<!-- TODO: ... -->` comment with the element hidden (no visible placeholder text), and list it in section 10.
 
@@ -209,7 +207,7 @@ Shared styles live in `css/site.css` (all tokens at the top) and behaviour in `j
   - *Do you build the assistant?* No. We design it, and your team or agency builds it. We can recommend build partners.
   - *Which platforms do you work with?* Our designs are platform-agnostic and work with any LLM or chatbot platform.
   - *Do you need access to our systems?* Only test access to the AI experience, and anonymised transcripts for Audits.
-  - *Are prices fixed?* Yes. Scope and price are agreed in writing before we start. All prices exclude VAT.
+  - *Are prices fixed?* Yes. Scope and price are agreed in writing before we start.
 
 ### For Agencies page
 
@@ -221,7 +219,7 @@ Shared styles live in `css/site.css` (all tokens at the top) and behaviour in `j
 - **How it works (numbered):** 1. Partner call. 2. NDA and terms. 3. First project: a 2-day review of a bot you're about to hand over. 4. Ongoing: book days as needed, or reserve monthly capacity.
 - **Commitments:** your brand and your client relationship; no poaching of clients or staff; confidential by default, with POPIA-aware data handling.
 - **Call to action:** Bring a current project to the call. In 30 minutes, we'll show you where conversation design would change the outcome. [Book a partner call]
-- Prices: R7,500 per day (two-day minimum) and R15,000 for the two-day review, excluding VAT. Retained capacity is not published.
+- Prices: R7,500 per day (two-day minimum) and R15,000 for the two-day review. Retained capacity is not published.
 
 ### How We Work page
 
@@ -230,7 +228,7 @@ Shared styles live in `css/site.css` (all tokens at the top) and behaviour in `j
 - **Principles:** Design for the moment things go wrong. Be honest about what AI can't do. Treat compliance as a design material. Use evidence over opinion.
 - **How we use AI:** We use AI tools to speed up analysis and drafting, such as sorting transcripts, spotting patterns, and generating first drafts. AI does not make design decisions or sign off on work. Every deliverable is reviewed and signed off by the lead designer, and NeuraUX is fully accountable for everything we deliver. If your policies restrict AI use, tell us at kickoff and we'll agree in writing which parts of the work stay AI-free.
 - **Data protection:** business-tier AI tools only, never used to train models on client data; anonymised transcripts only, with no unredacted personal information; project files deleted 90 days after close; POPIA-aware handling of personal information; NDAs signed on request.
-- **About:** founder name, title and monogram are live; the paragraph and photo wait for the founder (see section 10).
+- **About:** founder name, title and photo are live; the paragraph waits for the founder (see section 10).
 
 ### Contact page
 
@@ -243,7 +241,8 @@ Shared styles live in `css/site.css` (all tokens at the top) and behaviour in `j
 
 - Plain static HTML and CSS, with no framework and no build step, so GitHub Pages serves it directly. Vanilla JavaScript only if truly needed.
 - Each page is self-contained. Copy the shared `:root` tokens and base styles; if repetition becomes painful, move them into a shared `styles.css`.
-- **Forms:** GitHub Pages has no backend. Until a form service is chosen (e.g. Formspree), contact actions use `mailto:hello@neuraux.co.za`. Don't add a form that silently goes nowhere.
+- **Forms:** GitHub Pages has no backend. The contact form posts to Web3Forms (https://api.web3forms.com/submit); the Audit and Blueprint qualification forms still compose a `mailto:` email. Don't add a form that silently goes nowhere.
+- **Booking:** every "Book a free call" / "Book a free 30-min call" link carries `data-book`. `js/site.js` points them all at `SETTINGS.BOOKING_URL` (new tab, `rel="noopener"`). While it is still the placeholder `BOOKING_URL`, the links fall back to `contact.html` (on the contact page, to the form). Never point a Book button at `mailto:`.
 - **Custom domain:** add a `CNAME` file containing `www.neuraux.co.za` once DNS is pointed at GitHub Pages.
 - **Accessibility:** semantic HTML, one `h1` per page, a skip link, visible `:focus-visible` outlines, colour contrast of at least 4.5:1 for body text, touch targets of at least 44px, `prefers-reduced-motion` respected, and a working layout down to 360px wide.
 - **SEO:** a unique `<title>` and meta description per page (below), Open Graph tags, `lang="en-ZA"`. Add `sitemap.xml` and `robots.txt` when all pages exist.
@@ -262,13 +261,13 @@ Shared styles live in `css/site.css` (all tokens at the top) and behaviour in `j
 ## 10. Open items: placeholders to fill, never invent
 
 - [ ] Registered company name and registration number (footer)
-- [ ] Founder biography and photo (How We Work, About, homepage trust band). Name and title are published, subject to identity/name verification
+- [ ] Founder biography (How We Work, About, homepage trust band). Photo done (22 December 2026). Name and title are published, subject to identity/name verification
 - [ ] Information Officer (POPIA) name: don't publish until confirmed
-- [ ] Calendar booking link (Contact and all "Book" buttons)
-- [ ] Form service choice (Contact)
+- [ ] Calendar booking link: set `SETTINGS.BOOKING_URL` in `js/site.js`
+- [ ] Web3Forms access key: replace `WEB3FORMS_KEY` in `contact.html`, then send a real test enquiry
 - [ ] Privacy Policy text, to be reviewed by the founder, ideally with legal input
 - [ ] Sample Audit report (PDF) to link from the Services page once it exists
-- [ ] Pilot pricing decision: a R9,500 founding-client Audit for 2 clients vs full price. **Do not show a pilot price on the site unless told to.**
+- [x] Pilot pricing decision: settled as the founding client rate (50% off for the first 3 clients, in exchange for a case study or testimonial)
 - [ ] LinkedIn URL: when supplied, add it to the About founder block and restore a Socials column in the footer
 - [ ] Domain readiness for neuraux.co.za and whether hello@neuraux.co.za receives mail: not yet verified, don't claim either
 - [ ] Unrelated files still published from the repo root (CMAXX images, email signature, `NeuraUX Homepage v3.html`, `claude skills`): awaiting the owner's backup confirmation before they're moved out

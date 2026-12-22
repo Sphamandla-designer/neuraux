@@ -2201,3 +2201,26 @@ html[data-theme="light"] .indx__card.is-hot::before, html[data-theme="light"] .i
   .spot, .spot::before, .scene::before, .mk.is-live::after, .journey__track::after { animation: none !important; }
   .mk.is-live::after, .dots { display: none; }
 }
+
+/* =========================================================
+   Launch (22 December 2026): founder photo, founding places,
+   contact form states, four industries. Existing tokens only.
+   ========================================================= */
+/* Founder photo: the monogram circle, filled with the photo */
+img.monogram--photo { display: block; padding: 0; object-fit: cover; object-position: 50% 35%; background: var(--surface-2); }
+img.monogram--photo.monogram--glass { background: rgba(255, 255, 255, .14); }
+
+/* Founding places remaining */
+.founding { margin-top: 12px; font-size: var(--fs-sup); color: var(--white); max-width: 70ch; }
+.price .founding, .pricetag .founding { display: block; }
+.al-center .pricetag .founding { margin-inline: auto; }
+.price__promo { max-width: 100%; text-wrap: pretty; }
+
+/* Contact form: sending states and honeypot */
+.form [data-send][disabled] { opacity: .6; cursor: progress; }
+.form__status { outline: none; }
+.form__status--ok, .form__status--error { color: var(--white); }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Industries: four cards sit two by two */
+@media (min-width: 1140px) { .indx__grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -4,6 +4,22 @@
 (function () {
   'use strict';
 
+  /* =========================================================
+     SITE SETTINGS: change these in one place.
+     - BOOKING_URL: the page every "Book a free call" button opens
+       (in a new tab). Paste the full https:// link in place of
+       BOOKING_URL. Until then the buttons go to the contact page.
+     - FOUNDING_PLACES_LEFT / _TOTAL: the "Founding places
+       remaining" line on the pricing pages.
+     The Web3Forms access key lives in contact.html (search for
+     WEB3FORMS_KEY), as Web3Forms expects it inside the form.
+     ========================================================= */
+  var SETTINGS = {
+    BOOKING_URL: 'BOOKING_URL',
+    FOUNDING_PLACES_LEFT: 3,
+    FOUNDING_PLACES_TOTAL: 3
+  };
+
   var doc = document;
   var root = doc.documentElement;
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -383,7 +399,31 @@
     syncSticky();
   }
 
-  /* ---------- Contact form: compose an email (no backend yet) ---------- */
+  /* ---------- Booking: every "Book a free call" button opens the booking page ---------- */
+  var bookingURL = /^https:\/\//.test(SETTINGS.BOOKING_URL) ? SETTINGS.BOOKING_URL : '';
+  if (bookingURL) {
+    doc.querySelectorAll('a[data-book]').forEach(function (a) {
+      a.href = bookingURL;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      if (!a.querySelector('.sr-only')) {
+        var note = doc.createElement('span');
+        note.className = 'sr-only';
+        note.textContent = ' (opens in a new tab)';
+        a.appendChild(note);
+      }
+    });
+  }
+
+  /* ---------- Founding places: one number, shown wherever pricing appears ---------- */
+  doc.querySelectorAll('[data-founding]').forEach(function (el) {
+    var left = el.querySelector('[data-founding-left]');
+    var total = el.querySelector('[data-founding-total]');
+    if (left) left.textContent = String(SETTINGS.FOUNDING_PLACES_LEFT);
+    if (total) total.textContent = String(SETTINGS.FOUNDING_PLACES_TOTAL);
+  });
+
+  /* ---------- Contact form: sends through Web3Forms ---------- */
   var form = doc.querySelector('[data-enquiry]');
   if (form) {
     var labels = {
@@ -400,10 +440,31 @@
     }
 
     var status = form.querySelector('[data-status]');
+    var sendBtn = form.querySelector('[data-send]');
+    var sendLabel = sendBtn ? sendBtn.textContent : '';
+    var keyInput = form.querySelector('input[name="access_key"]');
     var setError = function (input, msg) {
       var err = doc.getElementById(input.id + '-err');
       input.setAttribute('aria-invalid', msg ? 'true' : 'false');
       if (err) err.textContent = msg || '';
+    };
+    var say = function (kind, text, withMail) {
+      status.textContent = '';
+      status.className = 'form__status form__status--' + kind;
+      status.appendChild(doc.createTextNode(text));
+      if (withMail) {
+        status.appendChild(doc.createTextNode(' Please email us instead at '));
+        var a = doc.createElement('a');
+        a.className = 'link';
+        a.href = 'mailto:hello@neuraux.co.za';
+        a.textContent = 'hello@neuraux.co.za';
+        status.appendChild(a);
+        status.appendChild(doc.createTextNode('.'));
+      }
+    };
+    var busy = function (on) {
+      form.setAttribute('aria-busy', String(on));
+      if (sendBtn) { sendBtn.disabled = on; sendBtn.textContent = on ? 'Sending…' : sendLabel; }
     };
 
     form.addEventListener('submit', function (e) {
@@ -424,21 +485,57 @@
 
       var checked = form.querySelector('input[name="interest"]:checked');
       var interest = checked ? labels[checked.value] : labels.unsure;
-      var notes = form.elements.notes.value.trim();
-      var body = [
-        'Name: ' + name.value.trim(),
-        'Work email: ' + email.value.trim(),
-        'Company: ' + company.value.trim(),
-        "I'm interested in: " + interest,
-        '',
-        'What we are running or planning:',
-        notes || '(not provided)'
-      ].join('\n');
-      var subject = 'Enquiry: ' + interest + ' (' + company.value.trim() + ')';
-      window.location.href = 'mailto:hello@neuraux.co.za?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      if (status) status.textContent = 'Your email app should now open with your enquiry ready to send. Nothing is sent until you press send. If it didn\'t open, email hello@neuraux.co.za directly.';
+      var who = name.value.trim();
+      var co = company.value.trim();
+      var trap = form.querySelector('input[name="botcheck"]');
+      var key = keyInput ? keyInput.value.trim() : '';
+
+      // A ticked honeypot means a bot: pretend it worked and send nothing.
+      if (trap && trap.checked) { say('ok', 'Thanks, ' + who + ". We've got your note and will reply within one working day."); form.reset(); return; }
+
+      if (!key || key === 'WEB3FORMS_KEY') {
+        say('error', "Sorry, the form isn't connected yet, so your note wasn't sent.", true);
+        return;
+      }
+
+      busy(true);
+      status.textContent = '';
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: key,
+          subject: 'NeuraUX enquiry: ' + interest + ' from ' + co,
+          from_name: 'NeuraUX website',
+          name: who,
+          email: email.value.trim(),
+          company: co,
+          interest: interest,
+          message: form.elements.notes.value.trim() || '(not provided)',
+          botcheck: false
+        }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || !data.success) throw new Error(data.message || 'Request failed');
+        });
+      }).then(function () {
+        say('ok', 'Thanks, ' + who + ". We've got your note and will reply within one working day.");
+        track('contact_form_sent', { interest: interest });
+        form.reset();
+        if (pre && labels[pre]) { var r = form.querySelector('input[name="interest"][value="' + pre + '"]'); if (r) r.checked = true; }
+      }).catch(function () {
+        say('error', "Sorry, your note didn't send. Nothing was lost on your side.", true);
+      }).then(function () {
+        clearTimeout(timer);
+        busy(false);
+        status.focus();
+      });
     });
   }
+
   /* =========================================================
      Living layer: theme switch, dot-matrix scenery, auto-playing
      click-throughs and live mockups. Nothing here changes content;
