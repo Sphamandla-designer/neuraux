@@ -4,6 +4,24 @@
 (function () {
   'use strict';
 
+  /* =========================================================
+     SITE SETTINGS: change these in one place.
+     - BOOKING_URL: the Cal.com booking page. Every "Book a free
+       call", "Book a free 30-min call" and "Book a partner call"
+       link opens it in a Cal.com pop-up, or in a new tab if
+       JavaScript or Cal.com's script isn't available. The same
+       link is written into each button's href in the HTML.
+     - FOUNDING_PLACES_LEFT / _TOTAL: the "Founding places
+       remaining" line on the pricing pages.
+     The Web3Forms access key lives in contact.html (search for
+     WEB3FORMS_KEY), as Web3Forms expects it inside the form.
+     ========================================================= */
+  var SETTINGS = {
+    BOOKING_URL: 'https://cal.com/neuraux/30min',
+    FOUNDING_PLACES_LEFT: 3,
+    FOUNDING_PLACES_TOTAL: 3
+  };
+
   var doc = document;
   var root = doc.documentElement;
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -383,7 +401,85 @@
     syncSticky();
   }
 
-  /* ---------- Contact form: compose an email (no backend yet) ---------- */
+  /* ---------- Booking: Cal.com pop-up, loaded on first intent ---------- */
+  // Each booking link is a real link to SETTINGS.BOOKING_URL in a new tab, so it
+  // works without JavaScript. Cal.com's embed.js is loaded only when a visitor
+  // first hovers, focuses or touches a booking link; a click then opens the
+  // pop-up instead of the new tab.
+  var calState = 'idle'; // idle, loading, ready, failed
+  var calPending = null;  // link clicked before embed.js arrived
+  var bookLinks = doc.querySelectorAll('a[data-book]');
+  bookLinks.forEach(function (a) {
+    if (/^https:\/\//.test(SETTINGS.BOOKING_URL)) a.href = SETTINGS.BOOKING_URL;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-haspopup', 'dialog');
+  });
+
+  var calFallback = function (a) {
+    var w = window.open(a.href, '_blank', 'noopener');
+    if (!w) window.location.href = a.href;
+  };
+  var loadCal = function () {
+    if (calState !== 'idle') return;
+    calState = 'loading';
+    // Cal.com's official element-click embed snippet (link and namespace unchanged)
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "30min", {origin:"https://app.cal.com"});
+    Cal.config = Cal.config || {};
+    Cal.config.forwardQueryParams = true;
+    Cal.ns["30min"]("ui", {"theme":"dark","hideEventTypeDetails":false,"layout":"month_view"});
+
+    var tag = doc.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
+    if (!tag) { calState = 'failed'; return; }
+    tag.addEventListener('load', function () {
+      calState = window.Cal && window.Cal.instance ? 'ready' : 'failed';
+      if (calPending) { calPending.removeAttribute('aria-busy'); calPending = null; }
+    });
+    tag.addEventListener('error', function () {
+      calState = 'failed';
+      if (calPending) { var a = calPending; calPending = null; a.removeAttribute('aria-busy'); calFallback(a); }
+    });
+  };
+
+  if (bookLinks.length) {
+    var intent = function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[data-book]');
+      if (a) loadCal();
+    };
+    ['pointerover', 'focusin', 'touchstart', 'pointerdown'].forEach(function (t) {
+      doc.addEventListener(t, intent, { passive: true, capture: true });
+    });
+    // Capture phase, so this runs before embed.js's own document click listener.
+    doc.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[data-book]');
+      if (!a) return;
+      // Ctrl/Cmd/Shift or middle click: the visitor asked for a new tab, keep it.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { e.stopPropagation(); return; }
+      if (calState === 'failed') { e.stopPropagation(); return; } // plain link
+      e.preventDefault();
+      track('booking_open', { label: a.textContent.trim() });
+      if (calState === 'ready' || (window.Cal && window.Cal.instance)) return; // embed.js opens the pop-up from the data-cal-* attributes
+      loadCal();
+      if (calState === 'failed') { calFallback(a); return; }
+      // Queue the pop-up; embed.js opens it as soon as it has loaded.
+      var cfg = {};
+      try { cfg = JSON.parse(a.getAttribute('data-cal-config') || '{}'); } catch (err) { /* keep defaults */ }
+      Cal.ns[a.getAttribute('data-cal-namespace') || '30min']('modal', { calLink: a.getAttribute('data-cal-link'), config: cfg });
+      calPending = a;
+      a.setAttribute('aria-busy', 'true');
+    }, true);
+  }
+
+  /* ---------- Founding places: one number, shown wherever pricing appears ---------- */
+  doc.querySelectorAll('[data-founding]').forEach(function (el) {
+    var left = el.querySelector('[data-founding-left]');
+    var total = el.querySelector('[data-founding-total]');
+    if (left) left.textContent = String(SETTINGS.FOUNDING_PLACES_LEFT);
+    if (total) total.textContent = String(SETTINGS.FOUNDING_PLACES_TOTAL);
+  });
+
+  /* ---------- Contact form: sends through Web3Forms ---------- */
   var form = doc.querySelector('[data-enquiry]');
   if (form) {
     var labels = {
@@ -400,10 +496,31 @@
     }
 
     var status = form.querySelector('[data-status]');
+    var sendBtn = form.querySelector('[data-send]');
+    var sendLabel = sendBtn ? sendBtn.textContent : '';
+    var keyInput = form.querySelector('input[name="access_key"]');
     var setError = function (input, msg) {
       var err = doc.getElementById(input.id + '-err');
       input.setAttribute('aria-invalid', msg ? 'true' : 'false');
       if (err) err.textContent = msg || '';
+    };
+    var say = function (kind, text, withMail) {
+      status.textContent = '';
+      status.className = 'form__status form__status--' + kind;
+      status.appendChild(doc.createTextNode(text));
+      if (withMail) {
+        status.appendChild(doc.createTextNode(' Please email us instead at '));
+        var a = doc.createElement('a');
+        a.className = 'link';
+        a.href = 'mailto:hello@neuraux.co.za';
+        a.textContent = 'hello@neuraux.co.za';
+        status.appendChild(a);
+        status.appendChild(doc.createTextNode('.'));
+      }
+    };
+    var busy = function (on) {
+      form.setAttribute('aria-busy', String(on));
+      if (sendBtn) { sendBtn.disabled = on; sendBtn.textContent = on ? 'Sending…' : sendLabel; }
     };
 
     form.addEventListener('submit', function (e) {
@@ -424,21 +541,57 @@
 
       var checked = form.querySelector('input[name="interest"]:checked');
       var interest = checked ? labels[checked.value] : labels.unsure;
-      var notes = form.elements.notes.value.trim();
-      var body = [
-        'Name: ' + name.value.trim(),
-        'Work email: ' + email.value.trim(),
-        'Company: ' + company.value.trim(),
-        "I'm interested in: " + interest,
-        '',
-        'What we are running or planning:',
-        notes || '(not provided)'
-      ].join('\n');
-      var subject = 'Enquiry: ' + interest + ' (' + company.value.trim() + ')';
-      window.location.href = 'mailto:hello@neuraux.co.za?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      if (status) status.textContent = 'Your email app should now open with your enquiry ready to send. Nothing is sent until you press send. If it didn\'t open, email hello@neuraux.co.za directly.';
+      var who = name.value.trim();
+      var co = company.value.trim();
+      var trap = form.querySelector('input[name="botcheck"]');
+      var key = keyInput ? keyInput.value.trim() : '';
+
+      // A ticked honeypot means a bot: pretend it worked and send nothing.
+      if (trap && trap.checked) { say('ok', 'Thanks, ' + who + ". We've got your note and will reply within one working day."); form.reset(); return; }
+
+      if (!key || key === 'WEB3FORMS_KEY') {
+        say('error', "Sorry, the form isn't connected yet, so your note wasn't sent.", true);
+        return;
+      }
+
+      busy(true);
+      status.textContent = '';
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: key,
+          subject: 'NeuraUX enquiry: ' + interest + ' from ' + co,
+          from_name: 'NeuraUX website',
+          name: who,
+          email: email.value.trim(),
+          company: co,
+          interest: interest,
+          message: form.elements.notes.value.trim() || '(not provided)',
+          botcheck: false
+        }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || !data.success) throw new Error(data.message || 'Request failed');
+        });
+      }).then(function () {
+        say('ok', 'Thanks, ' + who + ". We've got your note and will reply within one working day.");
+        track('contact_form_sent', { interest: interest });
+        form.reset();
+        if (pre && labels[pre]) { var r = form.querySelector('input[name="interest"][value="' + pre + '"]'); if (r) r.checked = true; }
+      }).catch(function () {
+        say('error', "Sorry, your note didn't send. Nothing was lost on your side.", true);
+      }).then(function () {
+        clearTimeout(timer);
+        busy(false);
+        status.focus();
+      });
     });
   }
+
   /* =========================================================
      Living layer: theme switch, dot-matrix scenery, auto-playing
      click-throughs and live mockups. Nothing here changes content;

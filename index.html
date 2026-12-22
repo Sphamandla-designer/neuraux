@@ -62,13 +62,13 @@
           "name": "AI Experience Audit",
           "price": "9250",
           "priceCurrency": "ZAR",
-          "priceSpecification": { "@type": "PriceSpecification", "price": "9250", "priceCurrency": "ZAR", "valueAddedTaxIncluded": false },
+          "priceSpecification": { "@type": "PriceSpecification", "price": "9250", "priceCurrency": "ZAR" },
           "url": "https://sphamandla-designer.github.io/neuraux/services.html#audit"
         },
         {
           "@type": "Offer",
           "name": "Conversation Design Blueprint",
-          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "22500", "maxPrice": "32500", "priceCurrency": "ZAR", "valueAddedTaxIncluded": false },
+          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "22500", "maxPrice": "32500", "priceCurrency": "ZAR" },
           "url": "https://sphamandla-designer.github.io/neuraux/services.html#blueprint"
         }
       ]
@@ -93,7 +93,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--solid btn--sm hdr__cta" href="contact.html">Book a free call</a>
+    <a class="btn btn--solid btn--sm hdr__cta" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free call</a>
     <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
   </div>
   <div class="menu" id="menu" hidden data-menu>
@@ -108,7 +108,7 @@
       </ul>
     </nav>
     <div class="menu__foot">
-      <a class="btn btn--solid btn--lg" href="contact.html">Book a free 30-min call</a>
+      <a class="btn btn--solid btn--lg" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a>
       <a class="btn btn--line btn--lg" href="mailto:hello@neuraux.co.za">Email NeuraUX</a>
       <p class="meta">Johannesburg, Gauteng. Working with clients across South Africa.</p>
     </div>
@@ -129,7 +129,7 @@
       </h1>
       <p class="lead hero__lead enter" style="--d:260ms">NeuraUX audits and designs AI experiences for South African banks, insurers, fintechs and other regulated businesses, so users know what the AI can do, what it can't do, and what happens when it gets it wrong.</p>
       <div class="actions actions--stack hero__actions enter" style="--d:380ms">
-        <a class="btn btn--solid btn--lg" href="contact.html">Book a free 30-min call</a>
+        <a class="btn btn--solid btn--lg" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a>
         <a class="btn btn--line btn--lg" href="#services">See services &amp; pricing</a>
       </div>
       <p class="meta hero__where enter" style="--d:460ms">AI UX and conversation design consultancy based in Johannesburg, Gauteng. Working with clients across South Africa.</p>
@@ -317,7 +317,7 @@
         <article class="card card--featured" id="audit" aria-labelledby="audit-title">
           <h3 class="card__name" id="audit-title">AI Experience Audit</h3>
           <p class="card__tag">Know exactly what's failing your users, and what to fix first.</p>
-          <p class="card__price"><span class="price__promo">Pre-launch pricing: 50% off</span><span class="price__from">Fixed price</span><span class="price__n">R9,250</span><span class="price__was">Standard price <s>R18,500</s></span><span class="card__time">2 weeks. One AI experience, one channel.</span></p>
+          <p class="card__price"><span class="price__promo">Founding client rate: 50% off for our first 3 clients, in exchange for a case study or testimonial.</span><span class="price__from">Fixed price</span><span class="price__n">R9,250</span><span class="price__was">Standard price <s>R18,500</s></span><span class="card__time">2 weeks. One AI experience, one channel.</span></p>
           <ul class="ticks">
             <li>Up to 200 anonymised conversations</li>
             <li>Up to 15 core tasks, end to end</li>
@@ -332,7 +332,7 @@
         <article class="card" id="blueprint" aria-labelledby="blueprint-title">
           <h3 class="card__name" id="blueprint-title">Conversation Design Blueprint</h3>
           <p class="card__tag">A build-ready design for an AI assistant your team can implement directly.</p>
-          <p class="card__price"><span class="price__promo">Pre-launch pricing: 50% off</span><span class="price__from">Fixed price, from</span><span class="price__n">R22,500</span><span class="price__was">Standard price from <s>R45,000</s></span><span class="card__time">4 to 6 weeks. 1 to 3 use cases.</span></p>
+          <p class="card__price"><span class="price__promo">Founding client rate: 50% off for our first 3 clients, in exchange for a case study or testimonial.</span><span class="price__from">Fixed price, from</span><span class="price__n">R22,500</span><span class="price__was">Standard price from <s>R45,000</s></span><span class="card__time">4 to 6 weeks. 1 to 3 use cases.</span></p>
           <ul class="ticks">
             <li>Assistant persona and voice</li>
             <li>Conversation architecture and detailed flows, including edge cases</li>
@@ -345,24 +345,25 @@
           </div>
         </article>
       </div>
-      <p class="cards__foot">All prices fixed, excluding VAT. Audit fee credited in full toward a Blueprint signed within 30 days. <a class="link" href="services.html">Full scope, tiers and payment terms</a></p>
+      <p class="founding" data-founding>Founding places remaining: <span data-founding-left>3</span> of <span data-founding-total>3</span>.</p>
+      <p class="cards__foot">All prices fixed. Audit fee credited in full toward a Blueprint signed within 30 days. <a class="link" href="services.html">Full scope, tiers and payment terms</a></p>
     </div>
   </section>
 
-  <!-- 6. Industries we work with -->
+  <!-- 6. Industries we design for -->
   <section class="section al-left" id="industries" aria-labelledby="ind-title">
     <div class="wrap">
       <div class="indx__intro">
-        <h2 class="h2" id="ind-title">Industries we work with.</h2>
+        <h2 class="h2" id="ind-title">Industries we design for.</h2>
         <div>
-          <p class="lead">We design AI conversations for sectors where a wrong answer costs money, trust or compliance. Each one has its own rules, and its own moments where people need a person.</p>
+          <p class="lead">We design AI conversations for sectors where a wrong answer costs money, trust or compliance.</p>
           <div class="actions actions--stack indx__actions">
-            <a class="btn btn--solid btn--lg" href="contact.html">Book a free 30-min call</a>
+            <a class="btn btn--solid btn--lg" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a>
             <a class="btn btn--line btn--lg" href="case-studies/">See case studies</a>
           </div>
         </div>
       </div>
-      <ul class="indx__grid">
+      <ul class="indx__grid indx__grid--four">
         <li class="card indx__card" aria-labelledby="ind-bank">
             <h3 class="indx__name" id="ind-bank">Banking &amp; Financial Services</h3>
             <p class="indx__lead">Account, card and lending conversations, where accuracy and advice boundaries matter.</p>
@@ -397,22 +398,6 @@
             </div>
             <a class="link indx__more" href="agencies.html">How agency partnerships work</a>
           </li>
-        <li class="card indx__card" aria-labelledby="ind-prop">
-            <h3 class="indx__name" id="ind-prop">Real Estate</h3>
-            <p class="indx__lead">Enquiry, viewing and application conversations for agencies and property managers.</p>
-            <div class="indx__lists">
-              <div><h4 class="cap">Conversations</h4><ul><li>Listing and viewing enquiries</li><li>Rental applications</li><li>Tenant and maintenance requests</li></ul></div>
-              <div><h4 class="cap">Designed around</h4><ul><li>FICA document requests</li><li>POPIA-aware handling of applicant data</li><li>Clear handoff to an agent</li></ul></div>
-            </div>
-          </li>
-        <li class="card indx__card" aria-labelledby="ind-edu">
-            <h3 class="indx__name" id="ind-edu">Education</h3>
-            <p class="indx__lead">Admissions, fees and support conversations for schools, colleges and online learning.</p>
-            <div class="indx__lists">
-              <div><h4 class="cap">Conversations</h4><ul><li>Admissions and enrolment</li><li>Fees and payment plans</li><li>Student and parent support</li></ul></div>
-              <div><h4 class="cap">Designed around</h4><ul><li>POPIA-aware handling of learner information</li><li>Plain answers for parents and students</li><li>Handoff to admissions or support staff</li></ul></div>
-            </div>
-          </li>
       </ul>
     </div>
   </section>
@@ -440,7 +425,7 @@
     <h2 class="h2" id="trust-title">Human judgment. <span class="quiet">Careful with your data.</span></h2>
     <div class="trustband">
       <div class="trustband__part founder-card">
-        <span class="monogram" aria-hidden="true">SX</span>
+        <img class="monogram monogram--photo" src="assets/img/founder-sphamandla-xaba.webp" width="64" height="64" loading="lazy" decoding="async" alt="Sphamandla Xaba, founder of NeuraUX">
         <h3 class="h4">Sphamandla Xaba</h3>
         <p class="meta">Founder &amp; AI UX Lead</p>
         <p class="sup">NeuraUX is founder-led. You work directly with the person doing the work, and every deliverable is reviewed and signed off by the lead designer.</p>
@@ -486,7 +471,7 @@
         <p class="meta closing__where">Based in Johannesburg, Gauteng. Working with clients across South Africa.</p>
       </div>
       <div class="actions actions--stack">
-        <a class="btn btn--solid btn--lg" href="contact.html">Book a free 30-min call</a>
+        <a class="btn btn--solid btn--lg" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a>
         <a class="btn btn--line btn--lg" href="mailto:hello@neuraux.co.za">Email hello@neuraux.co.za</a>
       </div>
     </div>
@@ -534,7 +519,7 @@
         <h2 id="ftr-contact">Contact</h2>
         <ul aria-labelledby="ftr-contact">
           <li><a href="mailto:hello@neuraux.co.za">hello@neuraux.co.za</a></li>
-          <li><a href="contact.html">Book a free 30-min call</a></li>
+          <li><a  href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a></li>
           <li><span class="ftr__plain">Johannesburg, Gauteng</span></li>
         </ul>
       </div>

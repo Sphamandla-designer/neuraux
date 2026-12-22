@@ -79,7 +79,7 @@
         <li><a href="contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--solid btn--sm hdr__cta" href="contact.html">Book a free call</a>
+    <a class="btn btn--solid btn--sm hdr__cta" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free call</a>
     <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
   </div>
   <div class="menu" id="menu" hidden data-menu>
@@ -94,7 +94,7 @@
       </ul>
     </nav>
     <div class="menu__foot">
-      <a class="btn btn--solid btn--lg" href="contact.html">Book a free 30-min call</a>
+      <a class="btn btn--solid btn--lg" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a>
       <a class="btn btn--line btn--lg" href="mailto:hello@neuraux.co.za">Email NeuraUX</a>
       <p class="meta">Johannesburg, Gauteng. Working with clients across South Africa.</p>
     </div>
@@ -118,7 +118,7 @@
           <li id="book" class="spot spot--violet">
             <h2>Book a free 30-minute call</h2>
             <p>Tell us what you're running or planning, where users struggle, and what you're worried about. We'll recommend the right starting point.</p>
-            <a class="btn btn--solid btn--lg" href="mailto:hello@neuraux.co.za?subject=Book%20a%20free%2030-minute%20call">Book a free 30-min call</a>
+            <a class="btn btn--solid btn--lg" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a>
           </li>
           <li>
             <h2>Email NeuraUX</h2>
@@ -132,10 +132,16 @@
         </ul>
       </div>
 
-      <form class="form" data-enquiry action="mailto:hello@neuraux.co.za" method="post" enctype="text/plain" novalidate aria-labelledby="form-title">
+      <form class="form" data-enquiry action="https://api.web3forms.com/submit" method="post" novalidate aria-labelledby="form-title">
+        <!-- Web3Forms: replace WEB3FORMS_KEY with the access key from web3forms.com. The key is meant to be public. -->
+        <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+        <input type="hidden" name="subject" value="NeuraUX enquiry">
+        <input type="hidden" name="from_name" value="NeuraUX website">
+        <!-- Honeypot: hidden from people, bots that tick it are rejected -->
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div>
           <h2 class="h3" id="form-title">Send us a note</h2>
-          <p class="form__note" style="margin-top:8px">This opens your email app with your note ready to send. Nothing is sent until you press send. Name, work email and company are required; other fields are optional.</p>
+          <p class="form__note" style="margin-top:8px">Send us a note and we'll reply within one working day. Name, work email and company are required.</p>
         </div>
         <div class="field">
           <label for="f-name">Name <span class="hint">(required)</span></label>
@@ -166,9 +172,9 @@
           <textarea id="f-notes" name="notes" rows="5"></textarea>
         </div>
         <div class="actions">
-          <button class="btn btn--solid btn--lg" type="submit">Open email to send</button>
+          <button class="btn btn--solid btn--lg" type="submit" data-send>Send note</button>
         </div>
-        <p class="form__status" data-status role="status"></p>
+        <p class="form__status" data-status role="status" aria-live="polite" tabindex="-1"></p>
         <p class="form__note">We use your details only to respond to your enquiry. See our <a class="link" href="privacy.html">Privacy Policy</a>.</p>
       </form>
     </div>
@@ -215,7 +221,7 @@
         <h2 id="ftr-contact">Contact</h2>
         <ul aria-labelledby="ftr-contact">
           <li><a href="mailto:hello@neuraux.co.za">hello@neuraux.co.za</a></li>
-          <li><a href="contact.html">Book a free 30-min call</a></li>
+          <li><a  href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a></li>
           <li><span class="ftr__plain">Johannesburg, Gauteng</span></li>
         </ul>
       </div>

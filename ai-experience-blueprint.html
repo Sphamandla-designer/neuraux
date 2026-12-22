@@ -90,8 +90,7 @@
           "priceSpecification": {
             "@type": "PriceSpecification",
             "price": "22500",
-            "priceCurrency": "ZAR",
-            "valueAddedTaxIncluded": false
+            "priceCurrency": "ZAR"
           }
         },
         {
@@ -102,8 +101,7 @@
           "priceSpecification": {
             "@type": "PriceSpecification",
             "price": "27500",
-            "priceCurrency": "ZAR",
-            "valueAddedTaxIncluded": false
+            "priceCurrency": "ZAR"
           }
         },
         {
@@ -114,8 +112,7 @@
           "priceSpecification": {
             "@type": "PriceSpecification",
             "price": "32500",
-            "priceCurrency": "ZAR",
-            "valueAddedTaxIncluded": false
+            "priceCurrency": "ZAR"
           }
         }
       ]
@@ -144,7 +141,7 @@
           "name": "How much does a Blueprint cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At pre-launch pricing (50% off), Core is R22,500, Extended is R27,500 and Full is R32,500, down from R45,000, R55,000 and R65,000. All are fixed prices excluding VAT, paid 40 / 30 / 30. Scope and price are agreed in writing before we start."
+            "text": "At our founding client rate (50% off for our first 3 clients, in exchange for a case study or testimonial), Core is R22,500, Extended is R27,500 and Full is R32,500, down from R45,000, R55,000 and R65,000. All are fixed prices, paid 40 / 30 / 30. Scope and price are agreed in writing before we start."
           }
         },
         {
@@ -217,7 +214,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--solid btn--sm hdr__cta" href="contact.html">Book a free call</a>
+    <a class="btn btn--solid btn--sm hdr__cta" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free call</a>
     <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
   </div>
   <div class="menu" id="menu" hidden data-menu>
@@ -232,7 +229,7 @@
       </ul>
     </nav>
     <div class="menu__foot">
-      <a class="btn btn--solid btn--lg" href="contact.html">Book a free 30-min call</a>
+      <a class="btn btn--solid btn--lg" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a>
       <a class="btn btn--line btn--lg" href="mailto:hello@neuraux.co.za">Email NeuraUX</a>
       <p class="meta">Johannesburg, Gauteng. Working with clients across South Africa.</p>
     </div>
@@ -254,10 +251,11 @@
         </div>
       </div>
       <div class="pricetag pricetag--range enter" style="--d:240ms">
-        <span class="price__promo">Pre-launch pricing: 50% off</span>
+        <span class="price__promo">Founding client rate: 50% off for our first 3 clients, in exchange for a case study or testimonial.</span>
         <span class="price__n">R22,500 to R32,500</span>
         <span class="price__was">Standard price <s>R45,000 to R65,000</s></span>
-        <p class="pricetag__meta">Fixed price per tier, excluding VAT. 4 to 6 weeks, for 1 to 3 use cases.</p>
+        <p class="pricetag__meta">Fixed price per tier. 4 to 6 weeks, for 1 to 3 use cases.</p>
+        <p class="founding" data-founding>Founding places remaining: <span data-founding-left>3</span> of <span data-founding-total>3</span>.</p>
         <p class="pricetag__fit">NeuraUX designs the experience. Your team or agency builds it.</p>
       </div>
     </div>
@@ -447,13 +445,13 @@
     <div class="pricebox">
       <div>
         <h3 class="h3">Conversation Design Blueprint</h3>
-        <p class="price" style="margin-top:20px"><span class="price__promo">Pre-launch pricing: 50% off</span><span class="price__from">From</span><span class="price__n">R22,500</span><span class="price__was">Standard price from <s>R45,000</s></span><span class="price__vat">Fixed price per tier, excluding VAT. Payment 40 / 30 / 30.</span></p>
+        <p class="price" style="margin-top:20px"><span class="price__promo">Founding client rate: 50% off for our first 3 clients, in exchange for a case study or testimonial.</span><span class="price__from">From</span><span class="price__n">R22,500</span><span class="price__was">Standard price from <s>R45,000</s></span><span class="price__vat">Fixed price per tier. Payment 40 / 30 / 30.</span></p><p class="founding" data-founding>Founding places remaining: <span data-founding-left>3</span> of <span data-founding-total>3</span>.</p>
         <div class="actions actions--stack"><a class="btn btn--solid btn--lg" href="#request" data-track="blueprint_cta_click">Discuss a Blueprint</a></div>
         <p class="meta" style="margin-top:16px">Your tier depends on the number of use cases. Scope and price are agreed in writing before we start.</p>
       </div>
       <div>
         <table class="tiers">
-          <caption class="sr-only">Blueprint tiers, pre-launch prices at 50% off with the standard price struck through, excluding VAT</caption>
+          <caption class="sr-only">Blueprint tiers, founding client prices at 50% off with the standard price struck through</caption>
           <thead><tr><th scope="col">Tier</th><th scope="col">Use cases</th><th scope="col">Timeline</th><th scope="col">Price</th></tr></thead>
           <tbody>
             <tr><th scope="row">Core</th><td>1</td><td>4 weeks</td><td class="tiers__p">R22,500 <s class="price__strike">R45,000</s></td></tr>
@@ -484,12 +482,12 @@
             <tr><th scope="row">Human handoff</th><td>Evaluated</td><td class="is-here">Defined</td></tr>
             <tr><th scope="row">Testing</th><td>Up to 15 core tasks walked through</td><td class="is-here">Walkthrough testing with 3 to 5 of your staff</td></tr>
             <tr><th scope="row">Typical duration</th><td>2 weeks</td><td class="is-here">4 to 6 weeks</td></tr>
-            <tr><th scope="row">Price, excluding VAT</th><td class="num">R9,250 <s class="price__strike">R18,500</s></td><td class="num is-here">R22,500 to R32,500 <s class="price__strike">R45,000 to R65,000</s></td></tr>
+            <tr><th scope="row">Price</th><td class="num">R9,250 <s class="price__strike">R18,500</s></td><td class="num is-here">R22,500 to R32,500 <s class="price__strike">R45,000 to R65,000</s></td></tr>
           </tbody>
         </table>
       </div>
       <p class="meta" style="margin-top:16px">The Audit fee is credited in full toward a Blueprint signed within 30 days of the readout.</p>
-      <p class="meta" style="margin-top:20px">Not sure which one you need? <a class="link" href="contact.html" data-track="blueprint_comparison_click">Book a free 30-min call</a> or read about the <a class="link" href="ai-experience-audit.html" data-track="blueprint_comparison_click">AI Experience Audit</a>.</p>
+      <p class="meta" style="margin-top:20px">Not sure which one you need? <a class="link" data-track="blueprint_comparison_click" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a> or read about the <a class="link" href="ai-experience-audit.html" data-track="blueprint_comparison_click">AI Experience Audit</a>.</p>
     </div>
   </section>
 
@@ -500,7 +498,7 @@
       <div class="faq">
         <details data-track-open="blueprint_faq_open"><summary>What is a Conversation Design Blueprint?</summary><p>A build-ready design for a customer-facing AI assistant: persona and voice, conversation architecture and detailed flows including edge cases, trust patterns, human handoff, sample dialogues and a developer handover pack.</p></details>
         <details data-track-open="blueprint_faq_open"><summary>How long does a Blueprint take?</summary><p>Four to six weeks, depending on the tier: Core covers 1 use case in 4 weeks, Extended covers 2 in 5 weeks, and Full covers 3 in 6 weeks.</p></details>
-        <details data-track-open="blueprint_faq_open"><summary>How much does a Blueprint cost?</summary><p>At pre-launch pricing (50% off), Core is R22,500, Extended is R27,500 and Full is R32,500, down from R45,000, R55,000 and R65,000. All are fixed prices excluding VAT, paid 40 / 30 / 30. Scope and price are agreed in writing before we start.</p></details>
+        <details data-track-open="blueprint_faq_open"><summary>How much does a Blueprint cost?</summary><p>At our founding client rate (50% off for our first 3 clients, in exchange for a case study or testimonial), Core is R22,500, Extended is R27,500 and Full is R32,500, down from R45,000, R55,000 and R65,000. All are fixed prices, paid 40 / 30 / 30. Scope and price are agreed in writing before we start.</p></details>
         <details data-track-open="blueprint_faq_open"><summary>Do you build or integrate the assistant?</summary><p>No. We design it, and your team or agency builds it. Building or integrating the assistant, model selection and final production prompts are out of scope. We can recommend build partners.</p></details>
         <details data-track-open="blueprint_faq_open"><summary>Which platforms do you design for?</summary><p>Our designs are platform-agnostic and work with any LLM or chatbot platform.</p></details>
         <details data-track-open="blueprint_faq_open"><summary>How is the design tested?</summary><p>Every Blueprint includes internal walkthrough testing with 3 to 5 of your staff, followed by one revision round.</p></details>
@@ -517,7 +515,7 @@
       <div>
         <h2 class="sec-h" id="req-title">Know what your AI experience should do before you build it.</h2>
         <p class="lead sec-lead">Tell us what you're designing and where you are. We'll reply within one working day with the right tier, or tell you if a Blueprint isn't the right fit.</p>
-        <p class="meta" style="margin-top:20px">Prefer to talk first? <a class="link" href="contact.html?enquiry=blueprint">Book a free 30-min call</a>. Or <a class="link" href="#compare" data-track="blueprint_comparison_click">compare the Blueprint and the Audit</a>.</p>
+        <p class="meta" style="margin-top:20px">Prefer to talk first? <a class="link" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a>. Or <a class="link" href="#compare" data-track="blueprint_comparison_click">compare the Blueprint and the Audit</a>.</p>
       </div>
       <form class="form" data-qualify="blueprint" data-subject="Conversation Design Blueprint request" action="mailto:hello@neuraux.co.za" method="post" enctype="text/plain" novalidate aria-labelledby="req-title">
         <p class="form__note">This opens your email app with your answers filled in. Nothing is sent until you press send. Name, work email and company are required; other fields are optional.</p>
@@ -563,7 +561,7 @@
 
   <div class="mcta" data-sticky-cta aria-hidden="true">
     <a class="btn btn--solid" href="#request" tabindex="-1" data-track="blueprint_cta_click">Discuss a Blueprint</a>
-    <a class="btn btn--line" href="contact.html?enquiry=blueprint" tabindex="-1">Book a free 30-min call</a>
+    <a class="btn btn--line" tabindex="-1" href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a>
   </div>
 
 </main>
@@ -606,7 +604,7 @@
         <h2 id="ftr-contact">Contact</h2>
         <ul aria-labelledby="ftr-contact">
           <li><a href="mailto:hello@neuraux.co.za">hello@neuraux.co.za</a></li>
-          <li><a href="contact.html">Book a free 30-min call</a></li>
+          <li><a  href="https://cal.com/neuraux/30min" target="_blank" rel="noopener" data-book data-cal-link="neuraux/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"}'>Book a free 30-min call</a></li>
           <li><span class="ftr__plain">Johannesburg, Gauteng</span></li>
         </ul>
       </div>
