@@ -2224,3 +2224,6 @@ img.monogram--photo.monogram--glass { background: rgba(255, 255, 255, .14); }
 
 /* Industries: four cards sit two by two */
 @media (min-width: 1140px) { .indx__grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Booking: while Cal.com's script loads after a first click */
+a[data-book][aria-busy="true"] { cursor: progress; }
