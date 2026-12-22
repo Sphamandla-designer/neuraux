@@ -179,7 +179,7 @@ Shared styles live in `css/site.css` (all tokens at the top) and behaviour in `j
 - Stock photos of robots, brains, circuits or handshakes
 - Fake chat UIs, invented dashboards or fake metrics
 
-**Brand assets:** `brand-assets/` holds the logo (outlined SVGs and PNGs), icons, LinkedIn files (cover, banner, profile photo, nine posts, a five-slide carousel), marketing files (per-page link previews, email signature, business card, A4 one-pagers, slide and video-call backgrounds) and the brand guidelines PDF. They're built by `brand-assets/tools/build_logos.py` and `brand-assets/tools/render.js` from the site's tokens and copy; see `brand-assets/README.md`. When prices, the founding rate, the email address or the founder photo change, edit `render.js` and rebuild.
+**Brand assets:** `brand-assets/` holds the logo (outlined SVGs and PNGs), icons, LinkedIn files (cover, banner, profile photo, nine posts, a five-slide carousel), marketing files (per-page link previews, email signature, business card, A4 one-pagers, slide and video-call backgrounds) and the brand guidelines, all as PNGs (SVGs only for the logo). They're built by `brand-assets/tools/build_logos.py` and `brand-assets/tools/render.js` from the site's tokens and copy; see `brand-assets/README.md`. When prices, the founding rate, the email address or the founder photo change, edit `render.js` and rebuild.
 
 **Photography:** a real founder photo goes on How We Work. A sample Audit excerpt can be added once it exists. No stock photos.
 

@@ -1,4 +1,4 @@
-/* Renders the NeuraUX brand, LinkedIn and marketing PNGs (and PDFs) from HTML.
+/* Renders the NeuraUX brand, LinkedIn and marketing PNGs from HTML.
  *
  *   python3 brand-assets/tools/build_logos.py     # outlined SVG logos first
  *   node brand-assets/tools/render.js             # then every raster asset
@@ -323,7 +323,7 @@ CAR.push(page(1080, 1350, `
     </div>
     <div style="margin-top:28px;font-size:24px;color:#CFCFCF">${EMAIL}</div>
   </div>${carFoot(5)}`));
-CAR.forEach((html, i) => add(`linkedin/carousel/when-ai-goes-wrong-${i + 1}.png`, 1080, 1350, html, { pdf: 'linkedin/carousel/when-ai-goes-wrong-carousel.pdf' }));
+CAR.forEach((html, i) => add(`linkedin/carousel/when-ai-goes-wrong-${i + 1}.png`, 1080, 1350, html));
 
 /* ---------- Marketing ---------- */
 // Open Graph share images, one per page (1200x630)
@@ -396,7 +396,7 @@ add('marketing/slide-content-light-1920x1080.png', 1920, 1080, page(1920, 1080, 
   </div>
   <div class="abs m" style="left:120px;bottom:96px;font-size:24px">NeuraUX</div>`, { light: true }));
 
-/* One-pagers, A4 (rendered at 2x: 2480x3508 PNG, plus a vector PDF) */
+/* One-pagers, A4 (rendered at 2x: 2480x3508 PNG) */
 const A4W = 1240, A4H = 1754;
 const onepager = ({ grad, kicker, title, lead, price, was, terms, cols, foot }) => page(A4W, A4H, `
   <div class="spot ${grad} abs" style="left:64px;right:64px;top:64px;height:620px;padding:72px">
@@ -428,7 +428,7 @@ add('marketing/one-pagers/neuraux-ai-experience-audit-A4.png', A4W, A4H, onepage
   cols: [['What we review', ['Up to 200 anonymised conversations', 'Up to 15 core tasks, walked through end to end', 'Trust and transparency: AI disclosure, confidence, sources, human handoff', 'Failures and recovery, tone and brand voice', 'Compliance-sensitive moments: advice boundaries, POPIA, disclaimers']],
     ['What you get', ['A report with findings ranked by severity, each with evidence and a fix', 'A scorecard across six dimensions: Clarity, Trust, Recovery, Efficiency, Tone, Compliance safety', 'A prioritised fix list, separating quick wins from structural changes', 'A recorded readout']],
     ['Not included', ['Redesign, user testing with real participants, technical fixes, prompt engineering']]],
-  foot: 'Book an Audit' }), { scale: 2, pdfSelf: true });
+  foot: 'Book an Audit' }), { scale: 2 });
 add('marketing/one-pagers/neuraux-conversation-design-blueprint-A4.png', A4W, A4H, onepager({
   grad: 'v', kicker: 'Conversation Design Blueprint', title: 'A build-ready design for an AI assistant your team can implement directly.',
   lead: 'NeuraUX designs the experience. Your team or agency builds it.',
@@ -437,7 +437,7 @@ add('marketing/one-pagers/neuraux-conversation-design-blueprint-A4.png', A4W, A4
   cols: [['What we design', ['Assistant persona and voice', 'Conversation architecture and detailed flows, including edge cases', 'Trust patterns: disclosure, uncertainty, sources, advice boundaries, POPIA consent', 'Human handoff', '15 to 25 sample dialogues per use case, and a developer handover pack']],
     ['Included', ['Internal walkthrough testing with 3 to 5 staff', 'One revision round and a 90-minute handover', 'Two weeks of email support', 'The Audit fee is credited in full toward a Blueprint signed within 30 days of the readout']],
     ['Not included', ['Building or integrating the assistant, model selection, final production prompts']]],
-  foot: 'Discuss a Blueprint' }), { scale: 2, pdfSelf: true });
+  foot: 'Discuss a Blueprint' }), { scale: 2 });
 add('marketing/one-pagers/neuraux-agency-partnership-A4.png', A4W, A4H, page(A4W, A4H, `
   <div class="spot o abs" style="left:64px;right:64px;top:64px;height:620px;padding:72px">
     ${logo(LOGO_W, 30, 'left:72px;top:72px')}
@@ -466,9 +466,9 @@ add('marketing/one-pagers/neuraux-agency-partnership-A4.png', A4W, A4H, page(A4W
   <div class="abs" style="left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #262626;padding-top:28px">
     <div style="font-size:20px;line-height:1.5"><span style="font-weight:600">Book a partner call</span><br><span class="m">${EMAIL}</span></div>
     <div class="m" style="font-size:18px;text-align:right;line-height:1.5">AI UX and conversation design<br>Johannesburg, South Africa</div>
-  </div>`), { scale: 2, pdfSelf: true });
+  </div>`), { scale: 2 });
 
-/* ---------- Brand guidelines (1920x1080 pages + one PDF) ---------- */
+/* ---------- Brand guidelines (1920x1080 pages) ---------- */
 const G = [];
 const gHead = (n, h, light = false) => `${logo(light ? LOGO_B : LOGO_W, 24, 'left:96px;top:72px')}
   <div class="abs m" style="right:96px;top:72px;font-size:18px">Brand guidelines, ${n} / 6</div>
@@ -544,7 +544,7 @@ G.push(page(1920, 1080, `${gHead(6, 'Imagery and voice')}
     ${['Plain, direct and calm. Serious, never hype.', 'Short sentences, active voice, specific nouns.', 'Buttons say exactly what happens: Book an Audit, Discuss a Blueprint.', '"AI assistant" or "AI experience", not "bot", with clients.', 'POPIA-aware, never "POPIA compliant" or "certified".', 'South African English and rand formatting: R18,500.']
       .map(t => `<div class="line" style="padding:16px 0;font-size:21px;color:#D6D6D6">${t}</div>`).join('')}
   </div>`));
-G.forEach((html, i) => add(`branding/brand-guidelines-${i + 1}.png`, 1920, 1080, html, { pdf: 'branding/neuraux-brand-guidelines.pdf' }));
+G.forEach((html, i) => add(`branding/brand-guidelines-${i + 1}.png`, 1920, 1080, html));
 
 /* ---------------------------------------------------------------- render */
 (async () => {
@@ -552,7 +552,6 @@ G.forEach((html, i) => add(`branding/brand-guidelines-${i + 1}.png`, 1920, 1080,
   const br = await chromium.launch();
   const ctx1 = await br.newContext({ deviceScaleFactor: 1 });
   const ctx2 = await br.newContext({ deviceScaleFactor: 2 });
-  const pdfGroups = {};
   let n = 0;
   for (const a of A) {
     if (only && !a.file.includes(only)) continue;
@@ -567,25 +566,8 @@ G.forEach((html, i) => add(`branding/brand-guidelines-${i + 1}.png`, 1920, 1080,
     const out = path.join(OUT, a.file);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     await page.locator('#f').screenshot({ path: out, omitBackground: !!a.transparent });
-    if (a.pdfSelf) {
-      await page.pdf({ path: out.replace(/\.png$/, '.pdf'), width: `${a.w}px`, height: `${a.h}px`, printBackground: true, pageRanges: '1' });
-    }
-    if (a.pdf) (pdfGroups[a.pdf] = pdfGroups[a.pdf] || []).push(htmlPath + '|' + a.w + '|' + a.h);
     await page.close();
     console.log('wrote', a.file);
-  }
-  // Multi-page PDFs (carousel, guidelines): one vector page per slide
-  for (const [file, pages] of Object.entries(pdfGroups)) {
-    const [, w, h] = pages[0].split('|');
-    const bodies = pages.map(p => fs.readFileSync(p.split('|')[0], 'utf8').match(/<body>([\s\S]*)<\/body>/)[1]);
-    const doc = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}@page{size:${w}px ${h}px;margin:0}.f{page-break-after:always}</style></head><body>${bodies.join('')}</body></html>`;
-    const p = path.join(TMP, 'doc.html'); fs.writeFileSync(p, doc);
-    const page = await ctx1.newPage({ viewport: { width: +w, height: +h } });
-    await page.goto('file://' + p); await page.evaluate(() => document.fonts.ready);
-    await page.waitForFunction(() => [...document.images].every(i => i.complete));
-    await page.pdf({ path: path.join(OUT, file), width: `${w}px`, height: `${h}px`, printBackground: true });
-    await page.close();
-    console.log('wrote', file);
   }
   await br.close();
   fs.rmSync(TMP, { recursive: true, force: true });

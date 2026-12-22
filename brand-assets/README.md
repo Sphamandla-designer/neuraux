@@ -1,6 +1,6 @@
 # NeuraUX brand assets
 
-Marketing, LinkedIn and branding files, all built from the live site's colours, gradients, imagery, fonts (Satoshi and Inter) and approved copy. Nothing in them is invented: every headline, price and list comes from the website.
+PNG marketing, LinkedIn and branding files (SVGs only for the logos), all built from the live site's colours, gradients, imagery, fonts (Satoshi and Inter) and approved copy. Nothing in them is invented: every headline, price and list comes from the website.
 
 The SVG logos have their text converted to outlines, so they work in any tool without the fonts installed.
 
@@ -19,7 +19,7 @@ The SVG logos have their text converted to outlines, so they work in any tool wi
 
 ## icons/
 
-`favicon.ico` (16, 32 and 48px in one file), `favicon.svg`, `favicon-16/32/48.png`, `apple-touch-icon-180.png`, `favicon-192/512.png` (Android and PWA) and `icon-maskable-512.png` (Android adaptive icon, content inside the safe zone). The site still uses its own `favicon.svg` at the repo root; switching to these is a separate change.
+`favicon-16/32/48.png`, `apple-touch-icon-180.png`, `favicon-192/512.png` (Android and PWA) and `icon-maskable-512.png` (Android adaptive icon, content inside the safe zone). The site still uses its own `favicon.svg` at the repo root; switching to these is a separate change.
 
 ## linkedin/
 
@@ -30,7 +30,7 @@ The SVG logos have their text converted to outlines, so they work in any tool wi
 | `founder-banner-1584x396.png` | 1584x396 | Background banner for Sphamandla's personal profile. Text on the right, clear of the profile photo |
 | `founder-profile-photo-800.png` | 800x800 | Profile photo, cropped from the uploaded picture |
 | `posts/post-01` to `post-09` | 1200x1200 | Single-image posts: the hero line, three moments, founding client rate, what an Audit finds, industries, agencies, founder, human judgment and data, finding R-03 |
-| `carousel/when-ai-goes-wrong-1..5.png` and `when-ai-goes-wrong-carousel.pdf` | 1080x1350 | A five-slide document post. Upload the PDF to LinkedIn as a document; the PNGs are the same slides |
+| `carousel/when-ai-goes-wrong-1..5.png` | 1080x1350 | Five slides on the three moments, in order. Post them together as a multi-image post |
 
 The founding client rate post shows prices but not the places-remaining count, so it doesn't go out of date when a place is taken.
 
@@ -41,13 +41,13 @@ The founding client rate post shows prices but not the places-remaining count, s
 | `og/og-*.png` | 1200x630 | Link preview images, one per site page (home, services, Audit, Blueprint, agencies, how we work, about, contact, case studies). The site currently uses one image for every page (`assets/og-image.png`); wiring these in is a separate change |
 | `email-signature-1200x300.png` | 1200x300 | Email signature banner. Insert it at 600x150 so it stays sharp |
 | `business-card-front/back-90x50mm.png` | 1063x591 | 90x50mm at 300dpi. Ask the printer whether they need bleed added |
-| `one-pagers/*-A4.png` and `.pdf` | A4 (2480x3508) | Audit, Blueprint and agency partnership sheets. The PDFs keep the text as vectors, so use them for print and email |
+| `one-pagers/*-A4.png` | A4 (2480x3508) | Audit, Blueprint and agency partnership sheets, at 300dpi for print |
 | `slide-title`, `slide-section`, `slide-content-light` | 1920x1080 | Presentation backgrounds for title, section and content slides |
 | `video-call-background-1920x1080.png` | 1920x1080 | Zoom, Teams or Meet background |
 
 ## branding/
 
-`neuraux-brand-guidelines.pdf` and `brand-guidelines-1..6.png` (1920x1080): cover, logo, colour, spotlight gradients, typography, imagery and voice.
+`brand-guidelines-1..6.png` (1920x1080): cover, logo, colour, spotlight gradients, typography, imagery and voice.
 
 ## photo/
 
